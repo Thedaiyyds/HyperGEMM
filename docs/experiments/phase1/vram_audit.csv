@@ -1,0 +1,13 @@
+scheme,data_gib,sf_gib,total_gib,rem_desktop_gib,fits_desktop,fits_headless
+"BF16 full (reference)",56.8705,0.0000,56.8705,-42.3575,NO,NO
+"FP8 blk128 (exp+attn), BF16 emb",29.0268,0.0066,29.0334,-14.5204,NO,NO
+"MXFP8 (exp+attn), BF16 emb",29.0268,0.8701,29.8969,-15.3839,NO,NO
+"NVFP4 exp, BF16 attn+emb+lm",16.3705,1.6876,18.0581,-3.5451,NO,NO
+"NVFP4 exp+attn, BF16 emb+lm",15.1049,1.7403,16.8452,-2.3322,NO,NO
+"NVFP4 exp+attn, INT8 emb+lm",14.5259,1.7403,16.2662,-1.7532,NO,NO
+"NVFP4 exp+attn, MXFP4 emb+lm",14.2355,1.7584,15.9939,-1.4809,NO,NO
+"MXFP4 exp, BF16 attn+emb+lm",16.3705,0.8438,17.2143,-2.7013,NO,NO
+"MXFP4 exp+attn, BF16 emb+lm",15.1049,0.8701,15.9750,-1.4620,NO,NO
+"MXFP4 exp+attn, MXFP4 emb+lm",14.2355,0.8882,15.1237,-0.6107,NO,NO
+"W4A16 g128 exp+attn, BF16 emb+lm",15.1049,0.4351,15.5399,-1.0269,NO,NO
+"W4A16 g128 exp+attn+emb+lm",14.2446,0.4351,14.6796,-0.1666,NO,YES

@@ -1,0 +1,36 @@
+=== mxfp4_32_32 ===
+  mixtral_gup_T1024_unif     align= 64 Mv=2048/ 2048 | cold= 2411.6 hot= 2378.3 us |  199.5 TF
+  mixtral_gup_T1024_unif     align=128 Mv=2048/ 2048 | cold= 2194.4 hot= 2157.2 us |  219.2 TF
+  mixtral_gup_T1024_skew     align= 64 Mv=2048/ 2368 | cold= 2936.8 hot= 2924.8 us |  163.8 TF
+  mixtral_gup_T1024_skew     align=128 Mv=2048/ 2560 | cold= 2761.7 hot= 2754.0 us |  174.2 TF
+  qwen3_gup_T1024_unif       align= 32 Mv=8192/ 8192 | cold=  834.6 hot=  789.4 us |   61.8 TF
+  qwen3_gup_T1024_unif       align= 64 Mv=8192/ 8192 | cold=  803.2 hot=  767.9 us |   64.2 TF
+  qwen3_gup_T1024_topk       align= 32 Mv=8192/ 8192 | cold=  634.9 hot=  613.4 us |   81.2 TF
+  qwen3_gup_T1024_topk       align= 64 Mv=8192/ 8192 | cold=  474.1 hot=  450.8 us |  108.7 TF
+=== fp8_mxfp4_128_32 ===
+  mixtral_gup_T1024_unif     align= 64 Mv=2048/ 2048 | cold= 3610.7 hot= 3584.6 us |  133.2 TF
+  mixtral_gup_T1024_unif     align=128 Mv=2048/ 2048 | cold= 3156.4 hot= 3120.0 us |  152.4 TF
+  mixtral_gup_T1024_skew     align= 64 Mv=2048/ 2368 | cold= 4135.3 hot= 4234.7 us |  116.3 TF
+  mixtral_gup_T1024_skew     align=128 Mv=2048/ 2560 | cold= 3892.2 hot= 3951.3 us |  123.6 TF
+  qwen3_gup_T1024_unif       align= 32 Mv=8192/ 8192 | cold=  852.0 hot=  806.7 us |   60.5 TF
+  qwen3_gup_T1024_unif       align= 64 Mv=8192/ 8192 | cold=  817.6 hot=  782.2 us |   63.0 TF
+  qwen3_gup_T1024_topk       align= 32 Mv=8192/ 8192 | cold=  733.2 hot=  710.0 us |   70.3 TF
+  qwen3_gup_T1024_topk       align= 64 Mv=8192/ 8192 | cold=  544.8 hot=  521.5 us |   94.6 TF
+=== fp8_ue8m0_128 ===
+  mixtral_gup_T1024_unif     align= 64 Mv=2048/ 2048 | cold= 3432.4 hot= 3508.9 us |  140.1 TF
+  mixtral_gup_T1024_unif     align=128 Mv=2048/ 2048 | cold= 3032.1 hot= 3149.4 us |  158.6 TF
+  mixtral_gup_T1024_skew     align= 64 Mv=2048/ 2368 | cold= 4405.2 hot= 4504.2 us |  109.2 TF
+  mixtral_gup_T1024_skew     align=128 Mv=2048/ 2560 | cold= 4173.9 hot= 4297.1 us |  115.2 TF
+  qwen3_gup_T1024_unif       align= 32 Mv=8192/ 8192 | cold= 1142.8 hot= 1147.5 us |   45.1 TF
+  qwen3_gup_T1024_unif       align= 64 Mv=8192/ 8192 | cold= 1149.0 hot= 1156.8 us |   44.9 TF
+  qwen3_gup_T1024_topk       align= 32 Mv=8192/ 8192 | cold=  674.8 hot=  673.0 us |   76.4 TF
+  qwen3_gup_T1024_topk       align= 64 Mv=8192/ 8192 | cold=  431.1 hot=  425.8 us |  119.5 TF
+=== mxfp8_32_32 ===
+  mixtral_gup_T1024_unif     align= 64 Mv=2048/ 2048 | cold= 4493.3 hot= 4502.3 us |  107.1 TF
+  mixtral_gup_T1024_unif     align=128 Mv=2048/ 2048 | cold= 3734.5 hot= 3722.3 us |  128.8 TF
+  mixtral_gup_T1024_skew     align= 64 Mv=2048/ 2368 | cold= 5399.6 hot= 5480.0 us |   89.1 TF
+  mixtral_gup_T1024_skew     align=128 Mv=2048/ 2560 | cold= 4909.1 hot= 5000.7 us |   98.0 TF
+  qwen3_gup_T1024_unif       align= 32 Mv=8192/ 8192 | cold= 1393.7 hot= 1380.1 us |   37.0 TF
+  qwen3_gup_T1024_unif       align= 64 Mv=8192/ 8192 | cold= 1404.9 hot= 1389.9 us |   36.7 TF
+  qwen3_gup_T1024_topk       align= 32 Mv=8192/ 8192 | cold=  913.4 hot=  896.8 us |   56.4 TF
+  qwen3_gup_T1024_topk       align= 64 Mv=8192/ 8192 | cold=  735.3 hot=  714.6 us |   70.1 TF

@@ -1,0 +1,131 @@
+{
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "flashinfer_version": "0.7.6.post1",
+  "python_executable": "<m6_envs>/vllm_venv/bin/python",
+  "hypergemm_file": "<m6_envs>/vllm_venv/lib/python3.12/site-packages/hypergemm/__init__.py",
+  "hypergemm_c_file": "<m6_envs>/vllm_venv/lib/python3.12/site-packages/hypergemm/_C.cpython-312-x86_64-linux-gnu.so",
+  "shape_name": "qwen3_30b",
+  "shape_dims": {
+    "E": 128,
+    "top_k": 8,
+    "H": 2048,
+    "I": 768,
+    "T_eager": 37,
+    "T_cg": 16
+  },
+  "hypergemm_patch_present": true,
+  "cli_and_oracle_hypergemm": "PASS",
+  "deep_gemm_runtime": {
+    "has_deep_gemm": true,
+    "is_deep_gemm_supported": true,
+    "is_deep_gemm_e8m0_used": true,
+    "vllm_use_deep_gemm_e8m0_env": "<unset>"
+  },
+  "groups": {
+    "A_auto": {
+      "group": "A_auto",
+      "requested_backend": "auto",
+      "actual_fp8_backend": "DEEPGEMM",
+      "actual_experts_cls": "TritonOrDeepGemmExperts",
+      "actual_fused_experts_cls": "TritonOrDeepGemmExperts",
+      "hybrid_selected_branch": "DeepGemmExperts",
+      "w13_scale_post_load_dtype": "torch.int32",
+      "w13_scale_post_load_shape": [
+        128,
+        1536,
+        4
+      ],
+      "reduction_mode": null,
+      "deterministic": null,
+      "hypergemm_calls_eager": 0,
+      "hypergemm_calls_total": 0,
+      "rel_l2_vs_fp32_ref": 0.07984321826788945,
+      "cos_vs_fp32_ref": 0.9968086790694823,
+      "rel_l2_vs_unquant_bf16": 0.08145355365842465,
+      "cos_vs_unquant_bf16": 0.9966771876114727,
+      "cudagraph_supported": true,
+      "cudagraph_bitwise_equal": true,
+      "cudagraph_rel_l2": 0.0,
+      "cudagraph_error": null
+    },
+    "C_hypergemm": {
+      "group": "C_hypergemm",
+      "requested_backend": "hypergemm",
+      "actual_fp8_backend": "HYPERGEMM",
+      "actual_experts_cls": "HyperGemmFusedMoEExperts",
+      "actual_fused_experts_cls": "HyperGemmFusedMoEExperts",
+      "hybrid_selected_branch": null,
+      "w13_scale_post_load_dtype": "torch.float32",
+      "w13_scale_post_load_shape": [
+        128,
+        12,
+        16
+      ],
+      "reduction_mode": "fp32_det",
+      "deterministic": true,
+      "hypergemm_calls_eager": 2,
+      "hypergemm_calls_total": 7,
+      "rel_l2_vs_fp32_ref": 0.002332185147900915,
+      "cos_vs_fp32_ref": 0.9999972805205932,
+      "rel_l2_vs_unquant_bf16": 0.06426424767330814,
+      "cos_vs_unquant_bf16": 0.9979331479075502,
+      "cudagraph_supported": true,
+      "cudagraph_bitwise_equal": true,
+      "cudagraph_rel_l2": 0.0,
+      "cudagraph_error": null
+    },
+    "B_triton": {
+      "group": "B_triton",
+      "requested_backend": "triton",
+      "actual_fp8_backend": "TRITON",
+      "actual_experts_cls": "TritonExperts",
+      "actual_fused_experts_cls": "TritonExperts",
+      "hybrid_selected_branch": null,
+      "w13_scale_post_load_dtype": "torch.float32",
+      "w13_scale_post_load_shape": [
+        128,
+        12,
+        16
+      ],
+      "reduction_mode": null,
+      "deterministic": null,
+      "hypergemm_calls_eager": 0,
+      "hypergemm_calls_total": 0,
+      "rel_l2_vs_fp32_ref": 0.06444085971353596,
+      "cos_vs_fp32_ref": 0.9979216845054384,
+      "rel_l2_vs_unquant_bf16": 0.06705758124219222,
+      "cos_vs_unquant_bf16": 0.9977506971884388,
+      "cudagraph_supported": true,
+      "cudagraph_bitwise_equal": true,
+      "cudagraph_rel_l2": 0.0,
+      "cudagraph_error": null
+    },
+    "C_bf16_atomic": {
+      "group": "C_bf16_atomic",
+      "requested_backend": "hypergemm",
+      "actual_fp8_backend": "HYPERGEMM",
+      "actual_experts_cls": "HyperGemmFusedMoEExperts",
+      "actual_fused_experts_cls": "HyperGemmFusedMoEExperts",
+      "hybrid_selected_branch": null,
+      "w13_scale_post_load_dtype": "torch.float32",
+      "w13_scale_post_load_shape": [
+        128,
+        12,
+        16
+      ],
+      "reduction_mode": "bf16_atomic",
+      "deterministic": false,
+      "hypergemm_calls_eager": 2,
+      "hypergemm_calls_total": 7,
+      "rel_l2_vs_fp32_ref": 0.00403905532800596,
+      "cos_vs_fp32_ref": 0.9999918434135859,
+      "rel_l2_vs_unquant_bf16": 0.0643320014146202,
+      "cos_vs_unquant_bf16": 0.9979287938616832,
+      "cudagraph_supported": true,
+      "cudagraph_bitwise_equal": false,
+      "cudagraph_rel_l2": 0.0008564224332846222,
+      "cudagraph_error": null
+    }
+  }
+}

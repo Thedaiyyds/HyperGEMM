@@ -1,0 +1,175 @@
+=== Tool versions (only compute-sanitizer installed locally) ===
+Built on Tue_Dec_16_07:23:41_PM_PST_2025
+Cuda compilation tools, release 13.1, V13.1.115
+Build cuda_13.1.r13.1/compiler.37061995_0
+NVIDIA (R) Compute Sanitizer
+Copyright (c) 2020-2025 NVIDIA Corporation
+Version 2025.4.1.0 (build 37093031) (public-release)
+
+=== 1. Direct execution (distinguishable per-iter/per-thread data, 128/128 elements verified) ===
+=== Running POSITIVE CASE 1: test_libcu (official CCCL cuda::memcpy_async + cuda::barrier) ===
+=== Running POSITIVE CASE 2: test_ptx_acq (cp.async.cg + cp.async.mbarrier.arrive.noinc) ===
+[test_libcu] verified 128/128 elements exact match (mismatches=0)
+[test_ptx_acq] verified 128/128 elements exact match (mismatches=0)
+
+=== 2. SASS confirming LDGSTS + ARRIVES.LDGSTSBAR on sm_120f ===
+		Function : _Z26test_negative_missing_waitPKjPj
+		Function : _Z12test_ptx_acqPKjPj
+        /*0310*/                   LDGSTS.E.BYPASS.128 [R3+-0x200], desc[UR6][R4.64] ;        /* 0xffe0000004037fae */
+        /*0340*/                   ARRIVES.LDGSTSBAR.64.ARVCNT [UR4] ;                        /* 0x00000000ff0079b0 */
+        /*05e0*/                   LDGSTS.E.BYPASS.128 [R3], desc[UR6][R8.64] ;               /* 0x0000000008037fae */
+        /*0640*/              @!P2 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x8] ;                    /* 0x00000800ff00a9b0 */
+        /*07f0*/                   LDGSTS.E.BYPASS.128 [R3+-0x200], desc[UR6][R8.64+0x200] ;  /* 0xffe0020008037fae */
+        /*0850*/              @!P2 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4] ;                        /* 0x00000000ff00a9b0 */
+        /*0a00*/                   LDGSTS.E.BYPASS.128 [R3], desc[UR6][R8.64+0x400] ;         /* 0x0000040008037fae */
+        /*0a60*/              @!P2 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x8] ;                    /* 0x00000800ff00a9b0 */
+        /*0c10*/                   LDGSTS.E.BYPASS.128 [R3+-0x200], desc[UR6][R8.64+0x600] ;  /* 0xffe0060008037fae */
+        /*0c70*/              @!P2 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4] ;                        /* 0x00000000ff00a9b0 */
+        /*0e30*/                   LDGSTS.E.BYPASS.128 [R3], desc[UR6][R8.64+-0x800] ;        /* 0x0000080008037fae */
+        /*0e90*/              @!P2 ARRIVES.LDGSTSBAR.64.ARVCNT [UR4+0x8] ;                    /* 0x00000800ff00a9b0 */
+		Function : _Z10test_libcuPKjPj
+        /*0200*/                   LDGSTS.E [R0+-0x200], desc[UR10][R4.64] ;                  /* 0xffe0000004007fae */
+        /*0220*/                   LDGSTS.E [R0+-0x1fc], desc[UR10][R4.64+0x4] ;              /* 0xffe0400404007fae */
+        /*0240*/                   LDGSTS.E [R0+-0x1f8], desc[UR10][R4.64+0x8] ;              /* 0xffe0800804007fae */
+        /*0250*/                   LDGSTS.E [R0+-0x1f4], desc[UR10][R4.64+0xc] ;              /* 0xffe0c00c04007fae */
+        /*0280*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4] ;                      /* 0x00000000ff0079b0 */
+        /*0970*/                   LDGSTS.E [R0], desc[UR10][R8.64] ;                         /* 0x0000000008007fae */
+        /*0990*/                   LDGSTS.E [R0+0x4], desc[UR10][R8.64+0x4] ;                 /* 0x0000400408007fae */
+        /*09a0*/                   LDGSTS.E [R0+0x8], desc[UR10][R8.64+0x8] ;                 /* 0x0000800808007fae */
+        /*09b0*/                   LDGSTS.E [R0+0xc], desc[UR10][R8.64+0xc] ;                 /* 0x0000c00c08007fae */
+        /*0a00*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4+0x8] ;                  /* 0x00000800ff0079b0 */
+        /*0e90*/                   LDGSTS.E [R0+-0x200], desc[UR10][R8.64+0x200] ;            /* 0xffe0020008007fae */
+        /*0eb0*/                   LDGSTS.E [R0+-0x1fc], desc[UR10][R8.64+0x204] ;            /* 0xffe0420408007fae */
+        /*0ec0*/                   LDGSTS.E [R0+-0x1f8], desc[UR10][R8.64+0x208] ;            /* 0xffe0820808007fae */
+        /*0ed0*/                   LDGSTS.E [R0+-0x1f4], desc[UR10][R8.64+0x20c] ;            /* 0xffe0c20c08007fae */
+        /*0f20*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4] ;                      /* 0x00000000ff0079b0 */
+        /*13b0*/                   LDGSTS.E [R0], desc[UR10][R8.64+0x400] ;                   /* 0x0000040008007fae */
+        /*13d0*/                   LDGSTS.E [R0+0x4], desc[UR10][R8.64+0x404] ;               /* 0x0000440408007fae */
+        /*13e0*/                   LDGSTS.E [R0+0x8], desc[UR10][R8.64+0x408] ;               /* 0x0000840808007fae */
+        /*13f0*/                   LDGSTS.E [R0+0xc], desc[UR10][R8.64+0x40c] ;               /* 0x0000c40c08007fae */
+        /*1440*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4+0x8] ;                  /* 0x00000800ff0079b0 */
+        /*18d0*/                   LDGSTS.E [R0+-0x200], desc[UR10][R8.64+0x600] ;            /* 0xffe0060008007fae */
+        /*18f0*/                   LDGSTS.E [R0+-0x1fc], desc[UR10][R8.64+0x604] ;            /* 0xffe0460408007fae */
+        /*1900*/                   LDGSTS.E [R0+-0x1f8], desc[UR10][R8.64+0x608] ;            /* 0xffe0860808007fae */
+        /*1910*/                   LDGSTS.E [R0+-0x1f4], desc[UR10][R8.64+0x60c] ;            /* 0xffe0c60c08007fae */
+        /*1960*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4] ;                      /* 0x00000000ff0079b0 */
+        /*1e20*/                   LDGSTS.E [R0], desc[UR10][R10.64+-0x800] ;                 /* 0x000008000a007fae */
+        /*1e30*/                   LDGSTS.E [R0+0x4], desc[UR10][R12.64+-0x7fc] ;             /* 0x000048040c007fae */
+        /*1e80*/                   LDGSTS.E [R0+0x8], desc[UR10][R14.64+-0x7f8] ;             /* 0x000088080e007fae */
+        /*1e90*/                   LDGSTS.E [R0+0xc], desc[UR10][R8.64+-0x7f4] ;              /* 0x0000c80c08007fae */
+        /*1ec0*/                   ARRIVES.LDGSTSBAR.64.TRANSCNT [UR4+0x8] ;                  /* 0x00000800ff0079b0 */
+
+=== 3. Positive cases: compute-sanitizer --tool memcheck ===
+========= COMPUTE-SANITIZER
+=== Running POSITIVE CASE 1: test_libcu (official CCCL cuda::memcpy_async + cuda::barrier) ===
+=== Running POSITIVE CASE 2: test_ptx_acq (cp.async.cg + cp.async.mbarrier.arrive.noinc) ===
+[test_libcu] verified 128/128 elements exact match (mismatches=0)
+[test_ptx_acq] verified 128/128 elements exact match (mismatches=0)
+========= ERROR SUMMARY: 0 errors
+
+=== 4. Positive cases: compute-sanitizer --tool synccheck ===
+========= COMPUTE-SANITIZER
+=== Running POSITIVE CASE 1: test_libcu (official CCCL cuda::memcpy_async + cuda::barrier) ===
+=== Running POSITIVE CASE 2: test_ptx_acq (cp.async.cg + cp.async.mbarrier.arrive.noinc) ===
+[test_libcu] verified 128/128 elements exact match (mismatches=0)
+[test_ptx_acq] verified 128/128 elements exact match (mismatches=0)
+========= ERROR SUMMARY: 0 errors
+
+=== 5. Positive cases: compute-sanitizer --tool racecheck --racecheck-memcpy-async no ===
+========= COMPUTE-SANITIZER
+=== Running POSITIVE CASE 1: test_libcu (official CCCL cuda::memcpy_async + cuda::barrier) ===
+=== Running POSITIVE CASE 2: test_ptx_acq (cp.async.cg + cp.async.mbarrier.arrive.noinc) ===
+[test_libcu] verified 128/128 elements exact match (mismatches=0)
+[test_ptx_acq] verified 128/128 elements exact match (mismatches=0)
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+=== 6. Positive cases: compute-sanitizer --tool racecheck (default -> suspected SM120 tool false positive on CCCL + PTX) ===
+========= COMPUTE-SANITIZER
+========= Error: Race reported between Read access at test_libcu(const unsigned int *, unsigned int *)+0x8c0 in repro_sm120_racecheck.cu:68
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x970 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x990 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x9a0 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x9b0 in cp_async_shared_global.h:48 [128 hazards]
+========= 
+========= Error: Race reported between Read access at test_libcu(const unsigned int *, unsigned int *)+0x1300 in repro_sm120_racecheck.cu:68
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x13b0 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x13d0 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x13e0 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x13f0 in cp_async_shared_global.h:48 [128 hazards]
+========= 
+========= Error: Race reported between Read access at test_libcu(const unsigned int *, unsigned int *)+0x1d40 in repro_sm120_racecheck.cu:68
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x1e20 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x1e30 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x1e80 in cp_async_shared_global.h:48 [128 hazards]
+=========     and Write access at void cuda::__4::__cp_async_shared_global<(unsigned long)4>(char *, const char *)+0x1e90 in cp_async_shared_global.h:48 [128 hazards]
+========= 
+========= Error: Race reported between Read access at test_ptx_acq(const unsigned int *, unsigned int *)+0x4e0 in repro_sm120_racecheck.cu:115
+=========     and Write access at test_ptx_acq(const unsigned int *, unsigned int *)+0x5e0 in repro_sm120_racecheck.cu:107 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_ptx_acq(const unsigned int *, unsigned int *)+0x910 in repro_sm120_racecheck.cu:115
+=========     and Write access at test_ptx_acq(const unsigned int *, unsigned int *)+0xa00 in repro_sm120_racecheck.cu:107 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_ptx_acq(const unsigned int *, unsigned int *)+0xd20 in repro_sm120_racecheck.cu:115
+=========     and Write access at test_ptx_acq(const unsigned int *, unsigned int *)+0xe30 in repro_sm120_racecheck.cu:107 [512 hazards]
+========= 
+=== Running POSITIVE CASE 1: test_libcu (official CCCL cuda::memcpy_async + cuda::barrier) ===
+=== Running POSITIVE CASE 2: test_ptx_acq (cp.async.cg + cp.async.mbarrier.arrive.noinc) ===
+[test_libcu] verified 128/128 elements exact match (mismatches=0)
+[test_ptx_acq] verified 128/128 elements exact match (mismatches=0)
+========= RACECHECK SUMMARY: 6 hazards displayed (6 errors, 0 warnings)
+
+=== 7. NEGATIVE CONTROL (deliberate missing sync): default racecheck MUST catch hazards ===
+========= COMPUTE-SANITIZER
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2a0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2b0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2d0 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2c0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2d0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2f0 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2e0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2f0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x310 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x300 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x310 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x330 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x320 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x330 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x350 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x340 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x350 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+=== Running NEGATIVE CONTROL (deliberately missing sync -> expect racecheck errors) ===
+========= RACECHECK SUMMARY: 6 hazards displayed (6 errors, 0 warnings)
+
+=== 8. NEGATIVE CONTROL (deliberate missing sync): racecheck --racecheck-memcpy-async no MUST catch hazards ===
+========= COMPUTE-SANITIZER
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2a0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2b0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2d0 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2c0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2d0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2f0 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2e0 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x2f0 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x310 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x300 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x310 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x330 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x320 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x330 in repro_sm120_racecheck.cu:145 [512 hazards]
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x350 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+========= Error: Race reported between Read access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x340 in repro_sm120_racecheck.cu:150
+=========     and Write access at test_negative_missing_wait(const unsigned int *, unsigned int *)+0x350 in repro_sm120_racecheck.cu:145 [512 hazards]
+========= 
+=== Running NEGATIVE CONTROL (deliberately missing sync -> expect racecheck errors) ===
+========= RACECHECK SUMMARY: 6 hazards displayed (6 errors, 0 warnings)

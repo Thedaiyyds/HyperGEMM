@@ -1,0 +1,411 @@
+
+================ qwen3_30b_sm12x_nvfp4_uniform_T1 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 81.4%    2964.6    10   296.46 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 11.7%     425.1    10    42.51 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o10241_tensorptri32gmemalign16o321_tensorptri8gmemalign16o...
+  6.0%     219.2    10    21.92 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o153601_tensorptri32gmemalign16o4801_tensorptri8gmemalign1...
+  0.9%      34.1    10     3.41 route_permute_meta       kernel_cutlass_k_prep_tensorptri32gmemalign16o81_tensorptrf32gmemalign16o81_tensorptri32gmemalign16o...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :     644.2 us ( 95.0%)
+  route_permute_meta        :      34.1 us (  5.0%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   94.1%    2816.0 us x    1 cudaDeviceSynchronize
+    3.3%      99.5 us x   10 cudaLaunchKernel
+    2.3%      67.4 us x   30 cudaLaunchKernelExC_v11060
+    0.2%       5.3 us x    1 cuProfilerStart
+    0.1%       3.1 us x   40 cuKernelGetName
+    0.1%       1.6 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_sm12x_nvfp4_uniform_T16 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 50.3%    5673.8    10   567.38 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o163841_tensorptri32gmemalign16o5121_tensorptri8gmemalign1...
+ 24.8%    2792.5    10   279.25 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o614401_tensorptri32gmemalign16o19201_tensorptri8gmemalign...
+ 24.1%    2720.8    10   272.08 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.8%      85.5    10     8.55 route_permute_meta       kernel_cutlass_k_prep_tensorptri32gmemalign16o1281_tensorptrf32gmemalign16o1281_tensorptri32gmemalig...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :    8466.3 us ( 99.0%)
+  route_permute_meta        :      85.5 us (  1.0%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.5%   10495.8 us x    1 cudaDeviceSynchronize
+    0.7%      79.6 us x   10 cudaLaunchKernel
+    0.6%      67.3 us x   30 cudaLaunchKernelExC_v11060
+    0.0%       4.5 us x    1 cuProfilerStart
+    0.0%       3.0 us x   40 cuKernelGetName
+    0.0%       1.5 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_sm12x_nvfp4_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 47.6%    5640.7    10   564.07 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o10485761_tensorptri32gmemalign16o327681_tensorptri8gmemal...
+ 24.3%    2874.8    10   287.48 gemm_or_fused_moe        kernel_cutlass_kern_tensorptri8gmemalign16o31703041_tensorptri32gmemalign16o990721_tensorptri8gmemal...
+ 23.0%    2720.5    10   272.05 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  5.1%     606.8    10    60.68 route_permute_meta       kernel_cutlass_k_prep_tensorptri32gmemalign16o81921_tensorptrf32gmemalign16o81921_tensorptri32gmemal...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :    8515.5 us ( 93.3%)
+  route_permute_meta        :     606.8 us (  6.7%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.5%   11014.0 us x    1 cudaDeviceSynchronize
+    0.8%      86.9 us x   10 cudaLaunchKernel
+    0.6%      69.8 us x   30 cudaLaunchKernelExC_v11060
+    0.0%       5.4 us x    1 cuProfilerStart
+    0.0%       3.7 us x   40 cuKernelGetName
+    0.0%       1.6 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_cudnn_frost_nvfp4_uniform_T1 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 78.8%    2946.0    10   294.60 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 10.3%     384.0    10    38.40 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_32x64x128_16x16x32_cluster1x1_warps2x4__...
+  6.2%     229.9    10    22.99 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_swap_ab_128x16x128_16x16x32_cluster1x1_w...
+  1.5%      57.3    10     5.73 route_permute_meta       void <unnamed>::route_small<(bool)0>(const unsigned char *, const unsigned char *, const int *, int ...
+  0.7%      27.4    10     2.74 combine_finalize         void <unnamed>::finalize<(bool)1>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  0.7%      26.2    10     2.62 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  0.7%      26.0    20     1.30 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+  0.6%      21.7    10     2.17 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+  0.5%      19.2    10     1.92 quant_sf                 void <unnamed>::requantize<(bool)1>(const __nv_bfloat16 *, const int *, const int *, const int *, un...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :     659.3 us ( 85.6%)
+  route_permute_meta        :      83.4 us ( 10.8%)
+  combine_finalize          :      27.4 us (  3.6%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   63.4%    1107.3 us x    1 cudaDeviceSynchronize
+   18.6%     324.2 us x   50 cudaLaunchKernel
+   14.9%     260.8 us x   50 cudaLaunchKernelExC_v11060
+    1.5%      26.9 us x  100 cuTensorMapEncodeTiled
+    0.8%      13.9 us x   90 cuKernelGetName
+    0.4%       7.8 us x   10 cudaStreamIsCapturing_v10000
+    0.2%       3.8 us x    1 cuProfilerStart
+    0.1%       1.5 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_cudnn_frost_nvfp4_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 42.6%    5924.7    10   592.47 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_64x64x128_16x16x32_cluster1x1_warps4x2__...
+ 25.4%    3540.3    10   354.03 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_64x128x128_16x16x32_cluster1x1_warps1x8_...
+ 21.0%    2928.9    10   292.89 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  4.6%     642.9    10    64.29 combine_finalize         void <unnamed>::finalize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  2.0%     281.7    10    28.17 route_permute_meta       <unnamed>::gather(const unsigned char *, const unsigned char *, const int *, const int *, const int ...
+  2.0%     276.5    10    27.65 quant_sf                 void <unnamed>::requantize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const int *, un...
+  1.4%     193.7    10    19.37 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  0.4%      57.6    10     5.76 route_permute_meta       <unnamed>::prefix(const int *, int *, int *, int *, int, float *)
+  0.2%      26.2    10     2.62 route_permute_meta       <unnamed>::histogram(const int *, int *, int, int)
+  0.2%      24.3    10     2.43 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+  0.1%      20.4    20     1.02 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+   MEM       5.0    10     0.50 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :    9935.2 us ( 90.6%)
+  combine_finalize          :     642.9 us (  5.9%)
+  route_permute_meta        :     385.9 us (  3.5%)
+  memset_memcpy             :       5.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   66.8%   12610.7 us x    1 cudaDeviceSynchronize
+   31.4%    5935.2 us x   10 cudaMemsetAsync
+    1.1%     213.8 us x   70 cudaLaunchKernel
+    0.5%      98.5 us x   50 cudaLaunchKernelExC_v11060
+    0.1%       9.5 us x  100 cuTensorMapEncodeTiled
+    0.0%       7.5 us x  110 cuKernelGetName
+    0.0%       4.3 us x    1 cuProfilerStart
+    0.0%       3.6 us x   10 cudaStreamIsCapturing_v10000
+
+================ qwen3_30b_cudnn_frost_nvfp4_topk_only_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 38.0%    2934.9    10   293.49 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 30.1%    2323.7    10   232.37 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_64x64x128_16x16x32_cluster1x1_warps4x2__...
+ 16.5%    1277.9    10   127.79 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_64x128x128_16x16x32_cluster1x1_warps2x4_...
+  6.0%     463.1    10    46.31 combine_finalize         void <unnamed>::finalize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  3.2%     247.9    10    24.79 route_permute_meta       <unnamed>::gather(const unsigned char *, const unsigned char *, const int *, const int *, const int ...
+  2.4%     182.5    10    18.25 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  2.4%     181.9    10    18.19 quant_sf                 void <unnamed>::requantize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const int *, un...
+  0.8%      58.0    10     5.80 route_permute_meta       <unnamed>::prefix(const int *, int *, int *, int *, int, float *)
+  0.3%      22.1    10     2.21 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+  0.3%      19.8    20     0.99 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+  0.3%      19.6    10     1.96 route_permute_meta       <unnamed>::histogram(const int *, int *, int, int)
+   MEM       5.5    10     0.55 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :    3966.0 us ( 83.0%)
+  combine_finalize          :     463.1 us (  9.7%)
+  route_permute_meta        :     345.4 us (  7.2%)
+  memset_memcpy             :       5.5 us (  0.1%)
+--- Top CUDA API calls (sync/launch check) ---
+   95.1%    6500.2 us x    1 cudaDeviceSynchronize
+    2.9%     196.1 us x   70 cudaLaunchKernel
+    1.4%      98.2 us x   50 cudaLaunchKernelExC_v11060
+    0.3%      19.1 us x   10 cudaMemsetAsync
+    0.1%       9.5 us x  100 cuTensorMapEncodeTiled
+    0.1%       7.4 us x  110 cuKernelGetName
+    0.0%       3.2 us x    1 cuProfilerStart
+    0.0%       2.8 us x   10 cudaStreamIsCapturing_v10000
+
+================ qwen3_30b_cutlass_nvfp4_uniform_T1 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 75.7%    2907.1    10   290.71 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 18.6%     712.5    20    35.63 gemm_or_fused_moe        void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cu...
+  1.1%      40.5    10     4.05 combine_finalize         void tensorrt_llm::kernels::cutlass_kernels::finalizeMoeRoutingKernel<__nv_bfloat16, __nv_bfloat16, ...
+  1.0%      38.8    10     3.88 route_permute_meta       void tensorrt_llm::kernels::cutlass_kernels::fusedBuildExpertMapsSortFirstTokenKernel<(int)32, (int)...
+  0.9%      34.2    10     3.42 quant_sf                 tensorrt_llm::kernels::cutlass_kernels::expandPrequantizedFp4RowsKernel(const __nv_fp4_e2m1 *, __nv_...
+  0.8%      31.1    10     3.11 gemm_or_fused_moe        void tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<__nv_fp4_e2m1, __nv_bfloat16, __nv_b...
+  0.7%      28.5    10     2.85 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  0.6%      22.8    10     2.28 gemm_or_fused_moe        void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, _...
+  0.6%      22.4    10     2.24 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :     766.5 us ( 84.4%)
+  quant_sf                  :      62.7 us (  6.9%)
+  combine_finalize          :      40.5 us (  4.5%)
+  route_permute_meta        :      38.8 us (  4.3%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   86.8%    2201.7 us x    1 cudaDeviceSynchronize
+    7.7%     195.0 us x   80 cudaLaunchKernelExC_v11060
+    4.1%     103.7 us x   20 cudaLaunchKernel
+    0.7%      17.9 us x  120 cudaGetDriverEntryPointByVersion_v12050
+    0.5%      12.1 us x  120 cuTensorMapEncodeTiled
+    0.1%       3.6 us x    1 cuProfilerStart
+    0.1%       1.7 us x   20 cuKernelGetName
+    0.1%       1.4 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_cutlass_nvfp4_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 47.5%    6702.7    10   670.27 gemm_or_fused_moe        void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cu...
+ 22.6%    3189.1    10   318.91 gemm_or_fused_moe        void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cutlass::gemm::GroupProblemShape<cu...
+ 19.8%    2803.1    10   280.31 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  5.2%     730.5    10    73.05 gemm_or_fused_moe        void tensorrt_llm::kernels::cutlass_kernels::doActivationKernel<__nv_fp4_e2m1, __nv_bfloat16, __nv_b...
+  1.7%     244.0    10    24.40 quant_sf                 tensorrt_llm::kernels::cutlass_kernels::expandPrequantizedFp4RowsKernel(const __nv_fp4_e2m1 *, __nv_...
+  1.4%     192.3    10    19.23 route_permute_meta       void tensorrt_llm::kernels::cutlass_kernels::blockExpertPrefixSumKernel<(int)512>(const int *, int *...
+  1.2%     166.7    10    16.67 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  0.2%      29.4    10     2.94 gemm_or_fused_moe        void tensorrt_llm::kernels::cutlass_kernels::computeStridesTmaWarpSpecializedKernel<__nv_fp4_e2m1, _...
+  0.2%      22.4    10     2.24 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+  0.2%      21.6    10     2.16 route_permute_meta       tensorrt_llm::kernels::cutlass_kernels::mergeExpertPrefixSumKernel(const int *, const int *, const i...
+  0.1%      20.4    10     2.04 route_permute_meta       void tensorrt_llm::kernels::cutlass_kernels::globalExpertPrefixSumKernel<(int)256>(const int *, int ...
+   MEM      40.9    10     4.09 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :   10651.7 us ( 94.0%)
+  quant_sf                  :     410.8 us (  3.6%)
+  route_permute_meta        :     234.2 us (  2.1%)
+  memset_memcpy             :      40.9 us (  0.4%)
+--- Top CUDA API calls (sync/launch check) ---
+   96.9%   12337.6 us x    1 cudaDeviceSynchronize
+    1.7%     210.4 us x   90 cudaLaunchKernelExC_v11060
+    0.9%     117.7 us x   20 cudaLaunchKernel
+    0.2%      29.3 us x   10 cudaMemsetAsync
+    0.1%      16.2 us x  110 cudaGetDriverEntryPointByVersion_v12050
+    0.1%      11.5 us x  110 cuTensorMapEncodeTiled
+    0.0%       2.9 us x    1 cuProfilerStart
+    0.0%       1.6 us x   20 cuKernelGetName
+
+================ qwen3_30b_b12x_nvfp4_topk_only_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 77.3%    9812.4    10   981.24 gemm_or_fused_moe        kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12x_moe_dynamicgenericMoEDynamicKernel_...
+ 22.6%    2865.3    10   286.53 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.1%      17.4    10     1.74 combine_or_copy          void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::na...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :    9812.4 us ( 99.8%)
+  combine_or_copy           :      17.4 us (  0.2%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.7%   11729.9 us x    1 cudaDeviceSynchronize
+    1.0%     119.8 us x   20 cudaLaunchKernel
+    0.2%      29.4 us x   10 cudaLaunchKernelExC_v11060
+    0.1%       6.6 us x    1 cuProfilerStart
+    0.0%       2.7 us x   30 cuKernelGetName
+    0.0%       1.5 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_b12x_nvfp4_skewed_zipf_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 84.5%   15024.9    10  1502.49 gemm_or_fused_moe        kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12x_moe_dynamicgenericMoEDynamicKernel_...
+ 15.4%    2743.0    10   274.30 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.1%      16.4    10     1.64 combine_or_copy          void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::na...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :   15024.9 us ( 99.9%)
+  combine_or_copy           :      16.4 us (  0.1%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.4%   16056.7 us x    1 cudaDeviceSynchronize
+    1.1%     179.7 us x   20 cudaLaunchKernel
+    0.4%      60.3 us x   10 cudaLaunchKernelExC_v11060
+    0.1%       8.7 us x    1 cuProfilerStart
+    0.0%       4.6 us x   30 cuKernelGetName
+    0.0%       2.1 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_b12x_w4a16_uniform_T1 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 82.0%    2939.3    10   293.93 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 18.0%     645.8    10    64.58 gemm_or_fused_moe        kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12xmoe_w4a16_kernelW4A16FusedMoeKernel_...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm_or_fused_moe         :     645.8 us (100.0%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   42.8%     102.6 us x   10 cudaLaunchKernel
+   31.1%      74.4 us x   10 cudaLaunchKernelExC_v11060
+   16.8%      40.3 us x    1 cudaDeviceSynchronize
+    5.8%      13.9 us x    1 cuLibraryGetKernel
+    2.1%       5.1 us x    1 cuProfilerStart
+    1.3%       3.1 us x   20 cuKernelGetName
+
+================ qwen3_30b_frost_ll_mxfp4_mxfp8_uniform_T1 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 81.6%    2968.1    10   296.81 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+ 10.8%     393.0    10    39.30 gemm1                    flashinfer_mxfp8_fma_fc1_kernel__kernel_tensorptrf8E4M3FNgmemo1204820481_tensorptri8gmemo164641_tens...
+  6.5%     237.5    10    23.75 other                    flashinfer_mxfp8_fma_fc2_kernel__kernel_tensorptrf8E4M3FNgmemo87687681_tensorptri8gmemo824241_tensor...
+  1.0%      36.8    10     3.68 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)2, __...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  gemm1                     :     393.0 us ( 58.9%)
+  other                     :     237.5 us ( 35.6%)
+  quant_sf                  :      36.8 us (  5.5%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   93.9%    2651.8 us x    1 cudaDeviceSynchronize
+    3.1%      88.4 us x   10 cudaLaunchKernel
+    2.8%      78.2 us x   30 cudaLaunchKernelExC_v11060
+    0.1%       3.4 us x    1 cuProfilerStart
+    0.1%       2.2 us x   30 cuKernelGetName
+    0.1%       1.4 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_cudnn_frost_mxfp8_uniform_T16 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 56.5%   10296.0    10  1029.60 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_swap_ab_128x16x128_16x16x32_cluster1x1_w...
+ 27.3%    4975.0    10   497.50 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_32x256x128_16x16x32_cluster1x1_warps1x8_...
+ 14.9%    2719.2    10   271.92 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.4%      74.1    10     7.41 combine_finalize         void <unnamed>::finalize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  0.3%      60.0    10     6.00 route_permute_meta       void <unnamed>::route_small<(bool)0>(const unsigned char *, const unsigned char *, const int *, int ...
+  0.2%      35.6    10     3.56 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)2, __...
+  0.2%      27.3    20     1.37 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+  0.1%      21.0    10     2.10 quant_sf                 void <unnamed>::requantize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const int *, un...
+   MEM       0.0     0     0.00 memset_memcpy            
+   MEM       0.0     0     0.00 memset_memcpy            
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :   15327.5 us ( 99.0%)
+  route_permute_meta        :      87.3 us (  0.6%)
+  combine_finalize          :      74.1 us (  0.5%)
+  memset_memcpy             :       0.0 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.4%   17171.0 us x    1 cudaDeviceSynchronize
+    0.9%     152.3 us x   40 cudaLaunchKernel
+    0.6%     108.3 us x   50 cudaLaunchKernelExC_v11060
+    0.1%       9.5 us x  100 cuTensorMapEncodeTiled
+    0.0%       5.3 us x   80 cuKernelGetName
+    0.0%       3.4 us x    1 cuProfilerStart
+    0.0%       3.1 us x   10 cudaStreamIsCapturing_v10000
+    0.0%       1.6 us x    1 cuLibraryGetKernel
+
+================ qwen3_30b_sm12x_dsfp8_uniform_T16 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 56.4%    9934.9    10   993.49 gemm1+act_fused          kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12xkernel_moe_fp8_fc1_act_q1CuteDslSm12...
+ 27.9%    4905.0    10   490.50 gemm2+finalize_fused     kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12xkernel_moe_fp8_fc2_finalizeCuteDslSm...
+ 15.5%    2730.1    10   273.01 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.1%      19.6    10     1.96 route_permute_meta       route_assign_decode_kernel
+  0.1%      17.1    10     1.71 route_permute_meta       _fp8_q0_route_direct_kernel
+   MEM      47.2    30     1.57 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  gemm1+act_fused           :    9934.9 us ( 66.6%)
+  gemm2+finalize_fused      :    4905.0 us ( 32.9%)
+  memset_memcpy             :      47.2 us (  0.3%)
+  route_permute_meta        :      36.6 us (  0.2%)
+--- Top CUDA API calls (sync/launch check) ---
+   97.8%   13078.4 us x    1 cudaDeviceSynchronize
+    0.6%      85.9 us x   30 cudaMemsetAsync
+    0.6%      85.2 us x   10 cudaLaunchKernel
+    0.5%      70.0 us x   20 cudaLaunchKernelExC_v11060
+    0.3%      44.8 us x   20 cuLaunchKernelEx
+    0.0%       4.9 us x    1 cuProfilerStart
+    0.0%       3.9 us x   30 cuKernelGetName
+    0.0%       1.2 us x    1 cuLibraryGetKernel
+
+================ mixtral_8x7b_cudnn_frost_nvfp4_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 54.0%   16700.6    10  1670.06 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_128x64x128_16x16x32_cluster1x1_warps4x2_...
+ 28.9%    8953.1    10   895.31 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_128x128x128_16x16x32_cluster1x1_warps2x4...
+  9.4%    2898.7    10   289.87 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  4.7%    1458.7    10   145.87 quant_sf                 void <unnamed>::requantize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const int *, un...
+  1.2%     384.6    10    38.46 combine_finalize         void <unnamed>::finalize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  1.1%     341.3    10    34.13 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)0, __...
+  0.4%     114.3    10    11.43 route_permute_meta       <unnamed>::gather(const unsigned char *, const unsigned char *, const int *, const int *, const int ...
+  0.1%      29.1    20     1.46 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+  0.1%      21.7    10     2.17 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<float>, std::array<ch...
+  0.0%      14.8    10     1.48 route_permute_meta       <unnamed>::histogram(const int *, int *, int, int)
+  0.0%      10.9    10     1.09 route_permute_meta       <unnamed>::prefix(const int *, int *, int *, int *, int, float *)
+   MEM       5.7    10     0.57 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :   27453.7 us ( 98.0%)
+  combine_finalize          :     384.6 us (  1.4%)
+  route_permute_meta        :     169.2 us (  0.6%)
+  memset_memcpy             :       5.7 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   98.8%   29660.9 us x    1 cudaDeviceSynchronize
+    0.7%     201.9 us x   70 cudaLaunchKernel
+    0.3%     104.9 us x   50 cudaLaunchKernelExC_v11060
+    0.1%      23.3 us x   10 cudaMemsetAsync
+    0.0%       9.6 us x  100 cuTensorMapEncodeTiled
+    0.0%       7.0 us x  110 cuKernelGetName
+    0.0%       4.0 us x    1 cuProfilerStart
+    0.0%       3.1 us x   10 cudaStreamIsCapturing_v10000
+
+================ mixtral_8x7b_cudnn_frost_mxfp8_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 60.2%   31843.3    10  3184.33 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_128x64x128_16x16x32_cluster1x1_warps4x2_...
+ 32.3%   17078.8    10  1707.88 quant_sf                 cudnn_kernel_frost_sm120_moe_grouped_block_scale_matmul_fwd_128x128x128_16x16x32_cluster1x1_warps4x2...
+  5.5%    2881.9    10   288.19 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.8%     445.3    10    44.53 quant_sf                 void tensorrt_llm::kernels::quantize_with_block_size<(tensorrt_llm::BlockScaleQuantizationType)2, __...
+  0.7%     383.6    10    38.36 combine_finalize         void <unnamed>::finalize<(bool)0>(const __nv_bfloat16 *, const int *, const int *, const float *, __...
+  0.4%     196.9    10    19.69 route_permute_meta       <unnamed>::gather(const unsigned char *, const unsigned char *, const int *, const int *, const int ...
+  0.0%      21.0    20     1.05 route_permute_meta       cudnn_kernel_dynamic_scheduler_counter_initialization_tensorptri64gmemalign128o161__0
+  0.0%      12.7    10     1.27 route_permute_meta       <unnamed>::histogram(const int *, int *, int, int)
+  0.0%      11.0    10     1.10 route_permute_meta       <unnamed>::prefix(const int *, int *, int *, int *, int, float *)
+   MEM       3.7    10     0.37 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  quant_sf                  :   49367.4 us ( 98.7%)
+  combine_finalize          :     383.6 us (  0.8%)
+  route_permute_meta        :     241.6 us (  0.5%)
+  memset_memcpy             :       3.7 us (  0.0%)
+--- Top CUDA API calls (sync/launch check) ---
+   99.4%   51762.1 us x    1 cudaDeviceSynchronize
+    0.3%     176.6 us x   50 cudaLaunchKernel
+    0.2%     107.8 us x   50 cudaLaunchKernelExC_v11060
+    0.0%      21.4 us x   10 cudaMemsetAsync
+    0.0%       9.4 us x  100 cuTensorMapEncodeTiled
+    0.0%       5.8 us x   90 cuKernelGetName
+    0.0%       3.4 us x   10 cudaStreamIsCapturing_v10000
+    0.0%       2.8 us x    1 cuProfilerStart
+
+================ mixtral_8x7b_sm12x_dsfp8_uniform_T1024 ================
+   Pct    Tot_us  Inst   Avg_us Stage                    Name
+ 76.3%   93361.1    10  9336.11 gemm1+act_fused          kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12xkernel_moe_fp8_fc1_act_q1CuteDslSm12...
+ 21.2%   25937.0    10  2593.70 gemm2+finalize_fused     kernel_cutlass_kernel_flashinferfused_moecute_dslblackwell_sm12xkernel_moe_fp8_fc2_finalizeCuteDslSm...
+  2.2%    2749.5    10   274.95 ignore_flush             void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char...
+  0.2%     219.0    10    21.90 route_permute_meta       _fp8_q0_route_direct_kernel
+  0.0%      29.1    10     2.91 route_permute_meta       route_assign_kernel
+  0.0%      17.4    10     1.74 route_permute_meta       count_routes_kernel
+  0.0%      10.1    10     1.01 route_permute_meta       prefix_cursor_kernel
+   MEM     380.2    40     9.50 memset_memcpy            [CUDA memset]
+--- Stage totals (excluding L2 flush) ---
+  gemm1+act_fused           :   93361.1 us ( 77.8%)
+  gemm2+finalize_fused      :   25937.0 us ( 21.6%)
+  memset_memcpy             :     380.2 us (  0.3%)
+  route_permute_meta        :     275.5 us (  0.2%)
+--- Top CUDA API calls (sync/launch check) ---
+   99.7%  117721.9 us x    1 cudaDeviceSynchronize
+    0.1%     105.4 us x   40 cudaMemsetAsync
+    0.1%      93.8 us x   10 cudaLaunchKernel
+    0.1%      91.9 us x   40 cuLaunchKernelEx
+    0.1%      66.9 us x   20 cudaLaunchKernelExC_v11060
+    0.0%       5.4 us x    1 cuProfilerStart
+    0.0%       3.7 us x   30 cuKernelGetName
+    0.0%       1.5 us x    1 cuLibraryGetKernel

@@ -1,0 +1,26 @@
+{
+  "command": "benchmarks/bench_moe_unified.py --rounds 3 --out docs/experiments/m6_rc/unified_moe_comparison.csv",
+  "git_commit": "e7cfad1",
+  "hypergemm_version": "0.1.0.dev0",
+  "torch_version": "2.15.0+cu132",
+  "cuda_version": "13.2",
+  "flashinfer_version": "0.7.8",
+  "device_info": {
+    "device_id": 0,
+    "cc_major": 12,
+    "cc_minor": 0,
+    "sm_count": 36,
+    "l2_bytes": 33554432,
+    "smem_per_block_optin": 101376
+  },
+  "nvml_post_warmup": "NVIDIA GeForce RTX 5060 Ti, 2752 MHz, 74.70 W, 59, 0x0000000000000000",
+  "rounds": 3,
+  "cold_iters_per_round": 10,
+  "l2_flush_mib": 128,
+  "backends": [
+    "hypergemm_fp32_det",
+    "hypergemm_bf16_atomic",
+    "sm12x_dsfp8",
+    "cudnn_frost_mxfp8"
+  ]
+}

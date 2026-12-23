@@ -1,0 +1,110 @@
+========= COMPUTE-SANITIZER
+[sanitizer] 1/4 Dense FP8 GEMM (V0..V5, BF16 & FP32, MK & KM, stage wrap-around)...
+[sanitizer] 2/4 Grouped Contiguous FP8 GEMM (all_sched=True)...
+[sanitizer] 3/4 Grouped Masked FP8 GEMM...
+[sanitizer] 4/4 Fused MoE FP8 (all FC1/FC2 tiles, Stage-0 paths, reduction modes, stage wrap-around)...
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1ce0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [15872 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5290 in ptx_sm120.cuh:145 [15616 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x20c0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4fe0 in ptx_sm120.cuh:145 [13824 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5430 in ptx_sm120.cuh:145 [13824 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2490 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [12288 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5290 in ptx_sm120.cuh:145 [11008 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1900 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4cf0 in ptx_sm120.cuh:145 [512 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4fe0 in ptx_sm120.cuh:145 [2816 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5430 in ptx_sm120.cuh:145 [2304 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1cd0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x50e0 in ptx_sm120.cuh:145 [32000 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [32000 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2040 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4e20 in ptx_sm120.cuh:145 [30464 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5420 in ptx_sm120.cuh:145 [32000 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2330 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x50e0 in ptx_sm120.cuh:145 [25344 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [23040 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1930 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4a70 in ptx_sm120.cuh:145 [1024 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4e20 in ptx_sm120.cuh:145 [4864 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5420 in ptx_sm120.cuh:145 [3840 hazards]
+========= 
+========= Error: Race reported between Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5580 in ptx_sm120.cuh:145
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1900 in ptx_sm120.cuh:130 [11520 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x19d0 in ptx_sm120.cuh:130 [10496 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2180 in ptx_sm120.cuh:130 [32512 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2240 in ptx_sm120.cuh:130 [32000 hazards]
+========= 
+========= Error: Race reported between Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5e90 in ptx_sm120.cuh:145
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1900 in ptx_sm120.cuh:130 [7168 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x19d0 in ptx_sm120.cuh:130 [5632 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2180 in ptx_sm120.cuh:130 [32768 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2240 in ptx_sm120.cuh:130 [32768 hazards]
+========= 
+========= Error: Race reported between Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x59a0 in ptx_sm120.cuh:145
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1d50 in ptx_sm120.cuh:130 [6400 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1e20 in ptx_sm120.cuh:130 [6400 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2530 in ptx_sm120.cuh:130 [29952 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x25e0 in ptx_sm120.cuh:130 [28672 hazards]
+========= 
+========= Error: Race reported between Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5b50 in ptx_sm120.cuh:145
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1d50 in ptx_sm120.cuh:130 [6400 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1e20 in ptx_sm120.cuh:130 [6400 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2530 in ptx_sm120.cuh:130 [27392 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x25e0 in ptx_sm120.cuh:130 [23040 hazards]
+========= 
+========= Error: Race reported between Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4ee0 in ptx_sm120.cuh:145
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1900 in ptx_sm120.cuh:130 [12544 hazards]
+=========     and Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x19d0 in ptx_sm120.cuh:130 [11520 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x18b0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x3a40 in ptx_sm120.cuh:145 [64000 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x3a80 in ptx_sm120.cuh:145 [64000 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4150 in ptx_sm120.cuh:145 [256384 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4160 in ptx_sm120.cuh:145 [256384 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4300 in ptx_sm120.cuh:145 [255872 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x43f0 in ptx_sm120.cuh:145 [255744 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4420 in ptx_sm120.cuh:145 [255744 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4570 in ptx_sm120.cuh:145 [255232 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4830 in ptx_sm120.cuh:145 [192512 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4840 in ptx_sm120.cuh:145 [192512 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1ce0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [16128 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5290 in ptx_sm120.cuh:145 [15872 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x20c0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4fe0 in ptx_sm120.cuh:145 [15104 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5430 in ptx_sm120.cuh:145 [15104 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x2490 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x51a0 in ptx_sm120.cuh:145 [12800 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5290 in ptx_sm120.cuh:145 [12544 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x1900 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4cf0 in ptx_sm120.cuh:145 [256 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4fe0 in ptx_sm120.cuh:145 [2304 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x5430 in ptx_sm120.cuh:145 [2048 hazards]
+========= 
+========= Error: Race reported between Write access at hypergemm::ptx::cp_async_cg_16(unsigned int, const void *)+0x18b0 in ptx_sm120.cuh:130
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x3a40 in ptx_sm120.cuh:145 [142336 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x3a80 in ptx_sm120.cuh:145 [142336 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4150 in ptx_sm120.cuh:145 [571392 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4160 in ptx_sm120.cuh:145 [571264 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4300 in ptx_sm120.cuh:145 [571264 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x43f0 in ptx_sm120.cuh:145 [570496 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4420 in ptx_sm120.cuh:145 [570240 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4570 in ptx_sm120.cuh:145 [568832 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4830 in ptx_sm120.cuh:145 [429568 hazards]
+=========     and Read access at hypergemm::ptx::ldmatrix_x4(unsigned int &, unsigned int &, unsigned int &, unsigned int &, unsigned int)+0x4840 in ptx_sm120.cuh:145 [429568 hazards]
+========= 
+[sanitizer] ALL KERNELS COMPLETED CLEANLY
+========= RACECHECK SUMMARY: 19 hazards displayed (19 errors, 0 warnings)

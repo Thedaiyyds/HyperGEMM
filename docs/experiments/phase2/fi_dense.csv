@@ -1,0 +1,289 @@
+op,backend,shape,M,N,K,rel_l2,cold_us,hot_us,cold_tflops,hot_tflops,cold_gbs,status,error
+mm_nvfp4,cutlass,sq_4096,4096,4096,4096,-1.0000,418.82,409.18,328.16,335.89,125.2,OK,
+mm_nvfp4,cute-dsl,sq_4096,4096,4096,4096,-1.0000,485.02,500.11,283.37,274.82,108.1,OK,
+mm_nvfp4,cutedsl_low_latency,sq_4096,4096,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,sq_4096,4096,4096,4096,-1.0000,412.67,406.43,333.05,338.16,127.0,OK,
+mm_nvfp4,cudnn,sq_4096,4096,4096,4096,-1.0000,428.42,438.06,320.81,313.74,122.4,OK,
+mm_nvfp4,cutlass,sq_8192,8192,8192,8192,-1.0000,5014.53,4700.48,219.27,233.91,41.8,OK,
+mm_nvfp4,cute-dsl,sq_8192,8192,8192,8192,-1.0000,3159.71,3286.72,347.98,334.53,66.4,OK,
+mm_nvfp4,cutedsl_low_latency,sq_8192,8192,8192,8192,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,sq_8192,8192,8192,8192,-1.0000,4964.38,3894.37,221.48,282.33,42.2,OK,
+mm_nvfp4,cudnn,sq_8192,8192,8192,8192,-1.0000,3276.42,3363.33,335.58,326.91,64.0,OK,
+mm_nvfp4,cutlass,qwen3_8b_o,1,4096,4096,0.1366,32.77,32.66,1.02,1.03,288.3,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_o,1,4096,4096,0.1366,28.67,59.22,1.17,0.57,329.5,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_o,1,4096,4096,0.1366,30.72,47.52,1.09,0.71,307.5,OK,
+mm_nvfp4,cudnn,qwen3_8b_o,1,4096,4096,0.1366,35.33,71.70,0.95,0.47,267.4,OK,
+mm_nvfp4,cutlass,qwen3_8b_o,16,4096,4096,0.1350,30.72,32.40,17.48,16.57,312.7,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_o,16,4096,4096,0.1350,28.67,59.06,18.72,9.09,335.0,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_o,16,4096,4096,0.1350,30.72,47.81,17.48,11.23,312.7,OK,
+mm_nvfp4,cudnn,qwen3_8b_o,16,4096,4096,0.1350,32.42,70.41,16.56,7.62,296.3,OK,
+mm_nvfp4,cutlass,qwen3_8b_o,64,4096,4096,0.1340,32.77,32.67,65.54,65.74,308.5,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_o,64,4096,4096,0.1340,32.77,60.57,65.54,35.45,308.5,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_o,64,4096,4096,0.1340,30.72,49.38,69.91,43.49,329.1,OK,
+mm_nvfp4,cudnn,qwen3_8b_o,64,4096,4096,0.1340,31.07,71.22,69.11,30.15,325.3,OK,
+mm_nvfp4,cutlass,qwen3_8b_o,256,4096,4096,0.1344,45.06,34.39,190.65,249.81,269.1,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_o,256,4096,4096,0.1344,57.34,57.19,149.80,150.19,211.4,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_o,256,4096,4096,0.1344,45.06,50.57,190.65,169.85,269.1,OK,
+mm_nvfp4,cudnn,qwen3_8b_o,256,4096,4096,0.1344,47.23,73.98,181.87,116.11,256.7,OK,
+mm_nvfp4,cutlass,qwen3_8b_o,1024,4096,4096,0.1344,124.93,115.39,275.04,297.77,161.6,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_o,1024,4096,4096,0.1344,135.17,131.44,254.20,261.41,149.3,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_o,1024,4096,4096,0.1344,122.91,115.16,279.55,298.36,164.2,OK,
+mm_nvfp4,cudnn,qwen3_8b_o,1024,4096,4096,0.1344,122.88,123.47,279.62,278.29,164.3,OK,
+mm_nvfp4,cutlass,qwen3_8b_gateup,1,24576,4096,0.1351,157.70,147.75,1.28,1.36,359.4,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_gateup,1,24576,4096,0.1351,147.46,147.17,1.37,1.37,384.3,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_gateup,1,24576,4096,0.1351,149.50,143.08,1.35,1.41,379.1,OK,
+mm_nvfp4,cudnn,qwen3_8b_gateup,1,24576,4096,0.1351,155.30,154.99,1.30,1.30,364.9,OK,
+mm_nvfp4,cutlass,qwen3_8b_gateup,16,24576,4096,0.1343,160.77,150.47,20.04,21.41,357.3,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_gateup,16,24576,4096,0.1343,153.25,149.46,21.02,21.55,374.9,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_gateup,16,24576,4096,0.1343,153.60,145.49,20.97,22.14,374.0,OK,
+mm_nvfp4,cudnn,qwen3_8b_gateup,16,24576,4096,0.1343,158.34,157.62,20.34,20.44,362.8,OK,
+mm_nvfp4,cutlass,qwen3_8b_gateup,64,24576,4096,0.1342,167.94,152.73,76.73,84.37,356.8,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_gateup,64,24576,4096,0.1342,160.58,153.09,80.24,84.17,373.1,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_gateup,64,24576,4096,0.1342,159.74,148.31,80.66,86.88,375.1,OK,
+mm_nvfp4,cudnn,qwen3_8b_gateup,64,24576,4096,0.1342,167.94,163.26,76.73,78.92,356.8,OK,
+mm_nvfp4,cutlass,qwen3_8b_gateup,256,24576,4096,-1.0000,208.90,187.96,246.72,274.20,334.1,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_gateup,256,24576,4096,-1.0000,208.90,182.00,246.72,283.18,334.1,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_gateup,256,24576,4096,-1.0000,208.90,188.31,246.72,273.69,334.1,OK,
+mm_nvfp4,cudnn,qwen3_8b_gateup,256,24576,4096,-1.0000,202.75,195.96,254.20,263.01,344.2,OK,
+mm_nvfp4,cutlass,qwen3_8b_gateup,1024,24576,4096,-1.0000,632.86,638.32,325.75,322.97,172.7,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_gateup,1024,24576,4096,-1.0000,634.50,649.98,324.92,317.17,172.3,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_gateup,1024,24576,4096,-1.0000,622.62,637.81,331.11,323.23,175.6,OK,
+mm_nvfp4,cudnn,qwen3_8b_gateup,1024,24576,4096,-1.0000,655.04,666.70,314.73,309.22,166.9,OK,
+mm_nvfp4,cutlass,qwen3_8b_down,1,4096,12288,0.1338,86.02,45.13,1.17,2.23,329.3,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_down,1,4096,12288,0.1338,75.78,60.48,1.33,1.66,373.8,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_down,1,4096,12288,0.1338,81.92,48.79,1.23,2.06,345.8,OK,
+mm_nvfp4,cudnn,qwen3_8b_down,1,4096,12288,0.1338,93.86,76.57,1.07,1.31,301.8,OK,
+mm_nvfp4,cutlass,qwen3_8b_down,16,4096,12288,0.1348,86.02,43.81,18.72,36.76,332.0,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_down,16,4096,12288,0.1348,76.48,60.98,21.06,26.41,373.3,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_down,16,4096,12288,0.1348,81.92,49.02,19.66,32.85,348.6,OK,
+mm_nvfp4,cudnn,qwen3_8b_down,16,4096,12288,0.1348,94.21,77.10,17.10,20.89,303.1,OK,
+mm_nvfp4,cutlass,qwen3_8b_down,256,4096,12288,0.1344,133.15,86.40,193.54,298.25,241.7,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_down,256,4096,12288,0.1344,116.74,91.74,220.75,280.89,275.6,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_down,256,4096,12288,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_down,256,4096,12288,0.1344,133.12,85.18,193.58,302.52,241.7,OK,
+mm_nvfp4,cudnn,qwen3_8b_down,256,4096,12288,0.1344,126.98,98.59,202.95,261.38,253.4,OK,
+mm_nvfp4,cutlass,qwen3_8b_down,1024,4096,12288,0.1343,354.30,341.47,290.93,301.87,123.6,OK,
+mm_nvfp4,cute-dsl,qwen3_8b_down,1024,4096,12288,0.1343,348.16,350.13,296.07,294.40,125.7,OK,
+mm_nvfp4,cutedsl_low_latency,qwen3_8b_down,1024,4096,12288,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,qwen3_8b_down,1024,4096,12288,0.1343,348.10,337.01,296.12,305.86,125.8,OK,
+mm_nvfp4,cudnn,qwen3_8b_down,1024,4096,12288,0.1343,325.28,329.13,316.89,313.19,134.6,OK,
+mm_nvfp4,cutlass,allow_2048_4096,16,2048,4096,0.1354,24.54,32.88,10.94,8.16,196.4,OK,
+mm_nvfp4,cute-dsl,allow_2048_4096,16,2048,4096,0.1354,17.76,59.55,15.11,4.51,271.5,OK,
+mm_nvfp4,cutedsl_low_latency,allow_2048_4096,16,2048,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,allow_2048_4096,16,2048,4096,0.1354,20.48,47.67,13.11,5.63,235.4,OK,
+mm_nvfp4,cudnn,allow_2048_4096,16,2048,4096,0.1354,24.58,70.82,10.92,3.79,196.2,OK,
+mm_nvfp4,cutlass,allow_2048_4096,32,2048,4096,0.1345,24.58,32.77,21.85,16.38,200.3,OK,
+mm_nvfp4,cute-dsl,allow_2048_4096,32,2048,4096,0.1345,18.43,59.29,29.13,9.06,267.1,OK,
+mm_nvfp4,cutedsl_low_latency,allow_2048_4096,32,2048,4096,,,,,,,FAIL,mm_fp4 does not support backend 'cutedsl_low_latency' with capability 120
+mm_nvfp4,b12x,allow_2048_4096,32,2048,4096,0.1345,20.48,47.59,26.21,11.28,240.4,OK,
+mm_nvfp4,cudnn,allow_2048_4096,32,2048,4096,0.1345,24.58,70.45,21.85,7.62,200.3,OK,
+mm_mxfp4,cutlass,sq_4096,4096,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,sq_4096,4096,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,sq_4096,4096,4096,4096,-1,632.83,646.14,217.18,212.71,81.2,OK,
+mm_mxfp4,cudnn,sq_4096,4096,4096,4096,-1,569.34,578.13,241.40,237.73,90.2,OK,
+mm_mxfp4,cutlass,sq_8192,8192,8192,8192,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,sq_8192,8192,8192,8192,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,sq_8192,8192,8192,8192,-1,5121.02,5111.36,214.71,215.11,40.1,OK,
+mm_mxfp4,cudnn,sq_8192,8192,8192,8192,-1,4735.01,4584.58,232.21,239.83,43.4,OK,
+mm_mxfp4,cutlass,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_o,1,4096,4096,-1,28.67,49.17,1.17,0.68,311.2,OK,
+mm_mxfp4,cudnn,qwen3_8b_o,1,4096,4096,-1,40.96,69.07,0.82,0.49,217.9,OK,
+mm_mxfp4,cutlass,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_o,16,4096,4096,-1,28.67,49.43,18.72,10.86,316.6,OK,
+mm_mxfp4,cudnn,qwen3_8b_o,16,4096,4096,-1,40.96,69.17,13.11,7.76,221.7,OK,
+mm_mxfp4,cutlass,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_o,64,4096,4096,-1,28.67,48.20,74.90,44.56,334.0,OK,
+mm_mxfp4,cudnn,qwen3_8b_o,64,4096,4096,-1,43.01,68.02,49.93,31.57,222.7,OK,
+mm_mxfp4,cutlass,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_o,256,4096,4096,-1,63.49,53.08,135.30,161.83,182.2,OK,
+mm_mxfp4,cudnn,qwen3_8b_o,256,4096,4096,-1,51.20,72.13,167.77,119.09,225.9,OK,
+mm_mxfp4,cutlass,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_o,1024,4096,4096,-1,183.30,182.53,187.45,188.24,106.5,OK,
+mm_mxfp4,cudnn,qwen3_8b_o,1024,4096,4096,-1,141.31,147.33,243.15,233.22,138.2,OK,
+mm_mxfp4,cutlass,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_gateup,1,24576,4096,-1,140.29,136.07,1.44,1.48,381.6,OK,
+mm_mxfp4,cudnn,qwen3_8b_gateup,1,24576,4096,-1,217.44,223.04,0.93,0.90,246.2,OK,
+mm_mxfp4,cutlass,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_gateup,16,24576,4096,-1,144.90,138.30,22.23,23.29,374.7,OK,
+mm_mxfp4,cudnn,qwen3_8b_gateup,16,24576,4096,-1,221.54,224.11,14.54,14.37,245.1,OK,
+mm_mxfp4,cutlass,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_gateup,64,24576,4096,-1,151.55,141.03,85.02,91.36,374.5,OK,
+mm_mxfp4,cudnn,qwen3_8b_gateup,64,24576,4096,-1,227.81,228.93,56.56,56.28,249.2,OK,
+mm_mxfp4,cutlass,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_gateup,256,24576,4096,-1,274.43,260.63,187.80,197.75,242.7,OK,
+mm_mxfp4,cudnn,qwen3_8b_gateup,256,24576,4096,-1,247.81,235.76,207.98,218.61,268.8,OK,
+mm_mxfp4,cutlass,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_gateup,1024,24576,4096,-1,933.92,948.38,220.75,217.38,113.5,OK,
+mm_mxfp4,cudnn,qwen3_8b_gateup,1024,24576,4096,-1,828.06,844.66,248.96,244.07,128.1,OK,
+mm_mxfp4,cutlass,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_down,1,4096,12288,-1,75.78,49.84,1.33,2.02,353.1,OK,
+mm_mxfp4,cudnn,qwen3_8b_down,1,4096,12288,-1,116.74,73.78,0.86,1.36,229.2,OK,
+mm_mxfp4,cutlass,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,Only cudnn and auto FP4 GEMM supports mxfp4 quantization.
+mm_mxfp4,cute-dsl,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,SM12x cute-dsl requires NVFP4 with 128x4 scales
+mm_mxfp4,b12x,qwen3_8b_down,16,4096,12288,-1,76.61,50.25,21.02,32.05,352.1,OK,
+mm_mxfp4,cudnn,qwen3_8b_down,16,4096,12288,-1,117.92,73.16,13.66,22.01,228.8,OK,
+mm_mxfp8,cutlass,sq_4096,4096,4096,4096,-1,1590.24,1353.95,86.43,101.51,42.9,OK,
+mm_mxfp8,cute-dsl,sq_4096,4096,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,sq_4096,4096,4096,4096,-1,930.82,892.69,147.65,153.96,73.2,OK,
+mm_mxfp8,cudnn,sq_4096,4096,4096,4096,-1,830.46,841.26,165.50,163.37,82.1,OK,
+mm_mxfp8,specialized,sq_4096,4096,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,sq_8192,8192,8192,8192,-1,42446.85,42412.00,25.90,25.92,6.4,OK,
+mm_mxfp8,cute-dsl,sq_8192,8192,8192,8192,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,sq_8192,8192,8192,8192,-1,10992.67,10350.05,100.02,106.23,24.8,OK,
+mm_mxfp8,cudnn,sq_8192,8192,8192,8192,-1,11067.39,11046.27,99.35,99.54,24.6,OK,
+mm_mxfp8,specialized,sq_8192,8192,8192,8192,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_o,1,4096,4096,-1,75.78,65.22,0.44,0.51,228.5,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_o,1,4096,4096,-1,49.15,47.23,0.68,0.71,352.3,OK,
+mm_mxfp8,cudnn,qwen3_8b_o,1,4096,4096,-1,61.44,75.09,0.55,0.45,281.8,OK,
+mm_mxfp8,specialized,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_o,16,4096,4096,-1,69.63,66.46,7.71,8.08,251.3,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_o,16,4096,4096,-1,49.15,46.18,10.92,11.63,356.0,OK,
+mm_mxfp8,cudnn,qwen3_8b_o,16,4096,4096,-1,59.39,75.67,9.04,7.09,294.7,OK,
+mm_mxfp8,specialized,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_o,64,4096,4096,-1,63.39,48.91,33.88,43.91,285.5,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_o,64,4096,4096,-1,53.25,47.72,40.33,45.00,339.8,OK,
+mm_mxfp8,cudnn,qwen3_8b_o,64,4096,4096,-1,51.14,72.66,42.00,29.56,353.9,OK,
+mm_mxfp8,specialized,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_o,256,4096,4096,-1,105.73,93.04,81.25,92.32,193.7,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_o,256,4096,4096,-1,81.95,64.08,104.82,134.04,249.9,OK,
+mm_mxfp8,cudnn,qwen3_8b_o,256,4096,4096,-1,79.52,80.78,108.02,106.34,257.5,OK,
+mm_mxfp8,specialized,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_o,1024,4096,4096,-1,348.19,342.36,98.68,100.36,86.2,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_o,1024,4096,4096,-1,246.78,237.54,139.23,144.65,121.6,OK,
+mm_mxfp8,cudnn,qwen3_8b_o,1024,4096,4096,-1,221.18,227.14,155.34,151.27,135.7,OK,
+mm_mxfp8,specialized,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_gateup,1,24576,4096,-1,362.50,341.29,0.56,0.59,286.5,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_gateup,1,24576,4096,-1,260.10,256.44,0.77,0.79,399.3,OK,
+mm_mxfp8,cudnn,qwen3_8b_gateup,1,24576,4096,-1,278.18,280.67,0.72,0.72,373.4,OK,
+mm_mxfp8,specialized,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_gateup,16,24576,4096,-1,363.52,365.09,8.86,8.82,287.9,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_gateup,16,24576,4096,-1,264.19,258.94,12.19,12.44,396.2,OK,
+mm_mxfp8,cudnn,qwen3_8b_gateup,16,24576,4096,-1,288.42,282.39,11.17,11.41,362.9,OK,
+mm_mxfp8,specialized,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_gateup,64,24576,4096,-1,294.94,273.98,43.69,47.03,363.5,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_gateup,64,24576,4096,-1,276.48,264.08,46.60,48.79,387.8,OK,
+mm_mxfp8,cudnn,qwen3_8b_gateup,64,24576,4096,-1,292.86,285.46,44.00,45.14,366.1,OK,
+mm_mxfp8,specialized,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_gateup,256,24576,4096,-1,528.38,528.08,97.54,97.60,222.3,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_gateup,256,24576,4096,-1,389.12,375.64,132.45,137.21,301.9,OK,
+mm_mxfp8,cudnn,qwen3_8b_gateup,256,24576,4096,-1,372.42,361.83,138.39,142.44,315.4,OK,
+mm_mxfp8,specialized,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_gateup,1024,24576,4096,-1,2055.17,2099.39,100.31,98.20,77.1,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_gateup,1024,24576,4096,-1,1404.93,1434.14,146.74,143.75,112.8,OK,
+mm_mxfp8,cudnn,qwen3_8b_gateup,1024,24576,4096,-1,1272.48,1337.12,162.01,154.18,124.5,OK,
+mm_mxfp8,specialized,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_down,1,4096,12288,-1,208.90,205.57,0.48,0.49,248.6,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_down,1,4096,12288,-1,137.22,134.05,0.73,0.75,378.4,OK,
+mm_mxfp8,cudnn,qwen3_8b_down,1,4096,12288,-1,163.84,157.97,0.61,0.64,316.9,OK,
+mm_mxfp8,specialized,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+mm_mxfp8,cutlass,qwen3_8b_down,16,4096,12288,-1,167.94,147.93,9.59,10.89,311.1,OK,
+mm_mxfp8,cute-dsl,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,mm_mxfp8 does not support backend 'cute-dsl' with capability 120
+mm_mxfp8,b12x,qwen3_8b_down,16,4096,12288,-1,139.26,135.54,11.57,11.88,375.1,OK,
+mm_mxfp8,cudnn,qwen3_8b_down,16,4096,12288,-1,161.76,158.12,9.96,10.19,322.9,OK,
+mm_mxfp8,specialized,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,mm_mxfp8 does not support backend 'specialized' with capability 120
+fp8_gw,cutlass,sq_4096,4096,4096,4096,-1,1427.97,1434.11,96.25,95.84,47.4,OK,
+fp8_gw,cutile,sq_4096,4096,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,sq_4096,4096,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,sq_4096,4096,4096,4096,-1,11592.03,11617.70,11.86,11.83,5.8,OK,
+fp8_gw,cutlass,sq_8192,8192,8192,8192,-1,11132.93,11233.98,98.76,97.87,24.3,OK,
+fp8_gw,cutile,sq_8192,8192,8192,8192,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,sq_8192,8192,8192,8192,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,sq_8192,8192,8192,8192,-1,150521.85,150519.42,7.30,7.30,1.8,OK,
+fp8_gw,cutlass,qwen3_8b_o,1,4096,4096,-1,47.10,15.15,0.71,2.21,356.5,OK,
+fp8_gw,cutile,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_o,1,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_o,1,4096,4096,-1,1048.58,1065.02,0.03,0.03,16.0,OK,
+fp8_gw,cutlass,qwen3_8b_o,16,4096,4096,-1,49.15,15.08,10.92,35.60,345.5,OK,
+fp8_gw,cutile,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_o,16,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_o,16,4096,4096,-1,1255.78,1258.91,0.43,0.43,13.5,OK,
+fp8_gw,cutlass,qwen3_8b_o,64,4096,4096,-1,49.15,26.84,43.69,80.01,357.6,OK,
+fp8_gw,cutile,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_o,64,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_o,64,4096,4096,-1,1170.78,1174.40,1.83,1.83,15.0,OK,
+fp8_gw,cutlass,qwen3_8b_o,256,4096,4096,-1,106.50,101.83,80.66,84.35,187.4,OK,
+fp8_gw,cutile,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_o,256,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_o,256,4096,4096,-1,1850.37,1858.40,4.64,4.62,10.8,OK,
+fp8_gw,cutlass,qwen3_8b_o,1024,4096,4096,-1,397.31,398.05,86.48,86.32,74.2,OK,
+fp8_gw,cutile,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_o,1024,4096,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_o,1024,4096,4096,-1,3508.61,3527.46,9.79,9.74,8.4,OK,
+fp8_gw,cutlass,qwen3_8b_gateup,1,24576,4096,-1,253.73,242.06,0.79,0.83,397.0,OK,
+fp8_gw,cutile,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_gateup,1,24576,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_gateup,1,24576,4096,-1,6446.75,6451.20,0.03,0.03,15.6,OK,
+fp8_gw,cutlass,qwen3_8b_gateup,16,24576,4096,-1,258.05,244.38,12.48,13.18,393.5,OK,
+fp8_gw,cutile,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_gateup,16,24576,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_gateup,16,24576,4096,-1,6521.86,6531.94,0.49,0.49,15.6,OK,
+fp8_gw,cutlass,qwen3_8b_gateup,64,24576,4096,-1,274.30,257.43,46.97,50.05,379.5,OK,
+fp8_gw,cutile,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_gateup,64,24576,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_gateup,64,24576,4096,-1,7120.22,7130.43,1.81,1.81,14.6,OK,
+fp8_gw,cutlass,qwen3_8b_gateup,256,24576,4096,-1,551.94,548.56,93.38,93.95,207.2,OK,
+fp8_gw,cutile,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_gateup,256,24576,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_gateup,256,24576,4096,-1,9100.64,9127.81,5.66,5.65,12.6,OK,
+fp8_gw,cutlass,qwen3_8b_gateup,1024,24576,4096,-1,2130.94,2140.70,96.75,96.30,72.9,OK,
+fp8_gw,cutile,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_gateup,1024,24576,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_gateup,1024,24576,4096,-1,19878.27,19893.95,10.37,10.36,7.8,OK,
+fp8_gw,cutlass,qwen3_8b_down,1,4096,12288,-1,133.12,125.38,0.76,0.80,378.3,OK,
+fp8_gw,cutile,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_down,1,4096,12288,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_down,1,4096,12288,-1,3191.46,3206.05,0.03,0.03,15.8,OK,
+fp8_gw,cutlass,qwen3_8b_down,16,4096,12288,-1,133.15,126.52,12.10,12.73,380.6,OK,
+fp8_gw,cutile,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_down,16,4096,12288,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_down,16,4096,12288,-1,3760.13,3763.10,0.43,0.43,13.5,OK,
+fp8_gw,cutlass,qwen3_8b_down,256,4096,12288,-1,309.28,295.62,83.32,87.17,180.0,OK,
+fp8_gw,cutile,qwen3_8b_down,256,4096,12288,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_down,256,4096,12288,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_down,256,4096,12288,-1,4904.29,4903.58,5.25,5.26,11.4,OK,
+fp8_gw,cutlass,qwen3_8b_down,1024,4096,12288,-1,1160.19,1168.06,88.85,88.25,61.8,OK,
+fp8_gw,cutile,qwen3_8b_down,1024,4096,12288,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,qwen3_8b_down,1024,4096,12288,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,qwen3_8b_down,1024,4096,12288,-1,11457.54,11467.81,9.00,8.99,6.3,OK,
+fp8_gw,cutlass,allow_2048_4096,16,2048,4096,-1,26.62,14.97,10.08,17.93,320.2,OK,
+fp8_gw,cutile,allow_2048_4096,16,2048,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,allow_2048_4096,16,2048,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,allow_2048_4096,16,2048,4096,-1,605.54,591.10,0.44,0.45,14.1,OK,
+fp8_gw,cutlass,allow_2048_4096,32,2048,4096,-1,26.62,14.81,20.16,36.24,325.2,OK,
+fp8_gw,cutile,allow_2048_4096,32,2048,4096,,,,,,,FAIL,The cuTile backend currently supports scale_major_mode='K' only; got 'MN'.
+fp8_gw,cute-dsl,allow_2048_4096,32,2048,4096,,,,,,,FAIL,gemm_fp8_nt_groupwise does not support backend 'cute-dsl' with capability 120
+fp8_gw,specialized,allow_2048_4096,32,2048,4096,-1,579.04,568.64,0.93,0.94,15.0,OK,

@@ -1,0 +1,7 @@
+# Verified chunked run of qwen3_235b (E=128, k=8, H=4096, I=1536) sm12x_dsfp8 (cold_iters=10, 128 MiB L2 flush)
+# Avoided 6.0 GiB FP32 GPU temp OOM in bench_multimodel_fp8.py by quantizing weights in chunks of 16 experts.
+qwen3_235b,sm12x_dsfp8,dsfp8_fp32,256,uniform,2048,128,700.0,300.0,100.0,,5876.7,,13.16,,OK
+qwen3_235b,sm12x_dsfp8,dsfp8_fp32,1024,uniform,8192,128,100.0,0.0,0.0,,6386.7,,48.42,,OK
+qwen3_235b,sm12x_dsfp8,dsfp8_fp32,1024,zipf_1.0,8192,128,146.9,60.2,23.0,,7647.6,,40.44,,OK
+qwen3_235b,sm12x_dsfp8,dsfp8_fp32,4096,uniform,32768,128,0.0,0.0,0.0,,13811.7,,89.56,,OK
+qwen3_235b,sm12x_dsfp8,dsfp8_fp32,4096,zipf_1.0,32768,128,23.4,11.7,5.7,,17582.1,,70.35,,OK

@@ -1,0 +1,16 @@
+{
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "hypergemm_file": "<vllm_venv>/lib/python3.12/site-packages/hypergemm/__init__.py",
+  "backend_selected": "HYPERGEMM",
+  "experts_class": "HyperGemmFusedMoEExperts",
+  "total_hypergemm_calls": 7,
+  "eager_fp32_det_rel_l2": 0.0023498462423920037,
+  "eager_fp32_det_cos": 0.9999972392553487,
+  "cudagraph_bitwise_equal": true,
+  "bf16_atomic_rel_l2": 0.002411070386897553,
+  "bf16_atomic_cos": 0.9999970942511072,
+  "triton_vs_ref_rel_l2": 0.06221325329574112,
+  "vs_real_vllm_triton_rel_l2": 0.062300589634350485,
+  "vs_real_vllm_triton_cos": 0.9980626906644924
+}

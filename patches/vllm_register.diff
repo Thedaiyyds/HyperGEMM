@@ -1,0 +1,57 @@
+--- a/vllm/config/kernel.py
++++ b/vllm/config/kernel.py
+@@ -141,6 +141,7 @@ InTreeMoEBackend = Literal[
+     "flashinfer_moe_ep_mega_deep_gemm",
+     "marlin",
+     "humming",
++    "hypergemm",
+     "triton_unfused",
+     "aiter",
+     "aiter_mega_moe",
+--- a/vllm/model_executor/layers/fused_moe/oracle/fp8.py
++++ b/vllm/model_executor/layers/fused_moe/oracle/fp8.py
+@@ -56,6 +56,7 @@ class Fp8MoeBackend(Enum):
+     BATCHED_DEEPGEMM = "BATCHED_DEEPGEMM"
+     MARLIN = "MARLIN"
+     HUMMING = "HUMMING"
++    HYPERGEMM = "HYPERGEMM"
+     TRITON = "TRITON"
+     BATCHED_TRITON = "BATCHED_TRITON"
+     AITER = "AITER"
+@@ -100,6 +101,7 @@ def _get_priority_backends(
+         Fp8MoeBackend.TRITON,
+         Fp8MoeBackend.MARLIN,
+         Fp8MoeBackend.HUMMING,
++        Fp8MoeBackend.HYPERGEMM,
+         Fp8MoeBackend.BATCHED_DEEPGEMM,
+         Fp8MoeBackend.BATCHED_VLLM_CUTLASS,
+         Fp8MoeBackend.BATCHED_TRITON,
+@@ -203,6 +205,11 @@ def backend_to_kernel_cls(
+             HummingIndexedExperts,
+         ]
+ 
++    elif backend == Fp8MoeBackend.HYPERGEMM:
++        from hypergemm.adapters.vllm import HyperGemmFusedMoEExperts
++
++        return [HyperGemmFusedMoEExperts]
++
+     elif backend == Fp8MoeBackend.MARLIN:
+         from vllm.model_executor.layers.fused_moe.experts.marlin_moe import (
+             MarlinExperts,
+@@ -300,6 +307,7 @@ def _resolve_fp8_backend(
+         "flashinfer_moe_ep_cutedsl": Fp8MoeBackend.FLASHINFER_MOE_EP_CUTEDSL,
+         "marlin": Fp8MoeBackend.MARLIN,
+         "humming": Fp8MoeBackend.HUMMING,
++        "hypergemm": Fp8MoeBackend.HYPERGEMM,
+         "aiter": Fp8MoeBackend.AITER,
+         "hpc": Fp8MoeBackend.HPC,
+     }
+@@ -725,7 +733,7 @@ def make_fp8_moe_kernel(
+             # carries BF16/FP16 activations rather than FP8 values and scales.
+             "input_dtype": (
+                 moe_config.in_dtype
+-                if fp8_backend == Fp8MoeBackend.FLASHINFER_CUTLASS
++                if fp8_backend in (Fp8MoeBackend.FLASHINFER_CUTLASS, Fp8MoeBackend.HYPERGEMM)
+                 and moe_quant_config.is_block_quantized
+                 else None
+             ),

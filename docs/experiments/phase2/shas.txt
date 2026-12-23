@@ -1,0 +1,6 @@
+vllm-project/vllm 8d681637ea60 2026-12-17T11:19:39Z
+sgl-project/sglang 6883d8d09e99 2026-12-17T11:15:11Z
+flashinfer-ai/flashinfer 78157a9d6116 2026-12-17T10:13:51Z
+NVIDIA/cutlass 39443ce4b67b 2026-12-17T08:35:56Z
+deepseek-ai/DeepGEMM 09e7d8e7edfb 2026-11-26T09:25:25Z
+deepseek-ai/DeepGEMM@nv_dev 7292e7bd0ef3 2026-11-19 (PR #324 SM120 support)

@@ -1,0 +1,3 @@
+{"event": "first_hit", "pid": 17750, "calls": 1, "deterministic": true, "reduction_mode": "fp32_det", "tile_policy": "auto", "H": 512, "I": 256, "E_local": 8, "top_k": 2, "last_T": 37}
+{"event": "first_hit", "pid": 17750, "calls": 7, "deterministic": false, "reduction_mode": "bf16_atomic", "tile_policy": "auto", "H": 512, "I": 256, "E_local": 8, "top_k": 2, "last_T": 37}
+{"pid": 17750, "calls": 7, "deterministic": false, "reduction_mode": "bf16_atomic", "tile_policy": "auto", "H": 512, "I": 256, "E_local": 8, "top_k": 2, "last_T": 37}

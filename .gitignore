@@ -1,0 +1,41 @@
+# Build & packaging artifacts
+build/
+dist/
+*.egg-info/
+*.so
+*.a
+*.o
+*.obj
+*.cubin
+*.ptx
+*.sass
+*.fatbin
+
+# Python / env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+
+# Profiling & caches
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+*.qdstrm
+benchmarks/cache/
+
+# Third-party checkouts & large data/checkpoints
+third_party/cutlass/
+*.safetensors
+*.parquet
+*.bin
+*.pt
+*.pth
+*.hidden
+
+# Tooling scratch
+.superpowers/
+.DS_Store

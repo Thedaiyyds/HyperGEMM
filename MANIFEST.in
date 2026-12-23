@@ -1,0 +1,11 @@
+include CMakeLists.txt
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+include README.md
+include pyproject.toml
+include setup.py
+recursive-include csrc *
+recursive-include python *
+recursive-include scripts *
+recursive-include patches *
+global-exclude *.so *.a *.o *.pyc __pycache__ .DS_Store

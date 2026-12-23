@@ -1,0 +1,35 @@
+[build-system]
+# Always install with `--no-build-isolation` so CMake links against your installed PyTorch ABI.
+requires = ["setuptools>=68", "wheel", "cmake>=3.26", "ninja"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hypergemm"
+version = "0.1.0.dev0"
+description = "Exact FP32-scale DeepSeek-style Block FP8 GEMM, Grouped GEMM, and Fused MoE for NVIDIA Blackwell SM120/SM121"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "numpy>=1.26"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+markers = [
+    "archive: offline verification tests against archived M8 JSON artifacts (no GPU/vLLM required)",
+    "vllm: integration tests requiring optional vLLM + SM12x GPU",
+    "snapshot: tests requiring a local Qwen3-30B-A3B-FP8 snapshot via HYPERGEMM_QWEN3_SNAPSHOT_DIR",
+]

@@ -1,0 +1,12 @@
+Generating SQLite file /tmp/m61_moe_qwen3_t4096.sqlite from /tmp/m61_moe_qwen3_t4096.nsys-rep
+Processing [/tmp/m61_moe_qwen3_t4096.sqlite] with [/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+55.7,1649632,1,1649632.0,1649632.0,1649632,1649632,0.0,"hypergemm::<unnamed>::fc1_b_swiglu_quant_kernel(CUtensorMap_st, const unsigned char *, const float *, long, long, const float *, long, long, long, const int *, const int *, const float *, int, int, int, long, long, bool, bool, float, unsigned char *, float *, int, int)"
+30.0,888000,1,888000.0,888000.0,888000,888000,0.0,"void hypergemm::<unnamed>::fc2_grouped_finalize_kernel<hypergemm::kernels::Fp8TileConfig<(int)128, (int)128, (int)128, (int)3, (int)4, (int)2>, (hypergemm::<unnamed>::Fc2Mode)0>(CUtensorMap_st, CUtensorMap_st, const float *, long, const float *, long, long, long, const int *, const int *, const float *, int, int, int, long, long, bool, __nv_bfloat16 *, float *, int, int)"
+11.9,350977,1,350977.0,350977.0,350977,350977,0.0,"hypergemm::<unnamed>::det_reduce_fp32_kernel(const __nv_bfloat16 *, const int *, const float *, __nv_bfloat16 *, long, long, int, bool)"
+1.9,57120,1,57120.0,57120.0,57120,57120,0.0,"hypergemm::<unnamed>::quant_1x128_bf16_kernel(const __nv_bfloat16 *, unsigned char *, float *, const float *, long, long, float, bool)"
+0.3,9184,1,9184.0,9184.0,9184,9184,0.0,"hypergemm::<unnamed>::route_prefix_kernel(int *, int *, int)"
+0.1,3392,1,3392.0,3392.0,3392,3392,0.0,"hypergemm::<unnamed>::route_scatter_kernel(const int *, const float *, long, int, int, int *, int *, float *, int *)"
+0.1,2368,1,2368.0,2368.0,2368,2368,0.0,"hypergemm::<unnamed>::route_hist_kernel(const int *, long, int, int, int *, int *)"
+0.0,832,1,832.0,832.0,832,832,0.0,"hypergemm::<unnamed>::route_zero_cursors_kernel(int *, int)"
+

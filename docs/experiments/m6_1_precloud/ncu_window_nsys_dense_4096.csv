@@ -1,0 +1,5 @@
+Generating SQLite file /tmp/m61_dense_4096.sqlite from /tmp/m61_dense_4096.nsys-rep
+Processing [/tmp/m61_dense_4096.sqlite] with [/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+100.0,857600,1,857600.0,857600.0,857600,857600,0.0,"void hypergemm::<unnamed>::dense_fp8_gemm_kernel<hypergemm::kernels::Fp8TileConfig<(int)128, (int)128, (int)128, (int)3, (int)4, (int)2>, __nv_bfloat16>(CUtensorMap_st, CUtensorMap_st, const float *, long, long, const float *, long, long, T2 *, long, long, long, int)"
+

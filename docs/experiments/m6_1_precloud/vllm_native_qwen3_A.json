@@ -1,0 +1,53 @@
+{
+  "vllm_version": "0.35.0",
+  "torch_version": "2.14.0+cu130",
+  "flashinfer_version": "0.7.6.post1",
+  "python_executable": "<m6_envs>/vllm_native_venv/bin/python",
+  "hypergemm_file": "not_installed",
+  "hypergemm_c_file": "not_installed",
+  "shape_name": "qwen3_30b",
+  "shape_dims": {
+    "E": 128,
+    "top_k": 8,
+    "H": 2048,
+    "I": 768,
+    "T_eager": 37,
+    "T_cg": 16
+  },
+  "hypergemm_patch_present": false,
+  "cli_and_oracle_hypergemm": "UNPATCHED_NATIVE_VLLM",
+  "deep_gemm_runtime": {
+    "has_deep_gemm": true,
+    "is_deep_gemm_supported": true,
+    "is_deep_gemm_e8m0_used": true,
+    "vllm_use_deep_gemm_e8m0_env": "<unset>"
+  },
+  "groups": {
+    "A_auto": {
+      "group": "A_auto",
+      "requested_backend": "auto",
+      "actual_fp8_backend": "DEEPGEMM",
+      "actual_experts_cls": "TritonOrDeepGemmExperts",
+      "actual_fused_experts_cls": "TritonOrDeepGemmExperts",
+      "hybrid_selected_branch": "DeepGemmExperts",
+      "w13_scale_post_load_dtype": "torch.int32",
+      "w13_scale_post_load_shape": [
+        128,
+        1536,
+        4
+      ],
+      "reduction_mode": null,
+      "deterministic": null,
+      "hypergemm_calls_eager": 0,
+      "hypergemm_calls_total": 0,
+      "rel_l2_vs_fp32_ref": 0.07984321826788945,
+      "cos_vs_fp32_ref": 0.9968086790694823,
+      "rel_l2_vs_unquant_bf16": 0.08145355365842465,
+      "cos_vs_unquant_bf16": 0.9966771876114727,
+      "cudagraph_supported": true,
+      "cudagraph_bitwise_equal": true,
+      "cudagraph_rel_l2": 0.0,
+      "cudagraph_error": null
+    }
+  }
+}

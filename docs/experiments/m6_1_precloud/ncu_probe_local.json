@@ -1,0 +1,5 @@
+{
+  "status": "BLOCKED_BY_HOST_PERMISSION",
+  "message": "ERR_NVGPUCTRPERM (RmProfilingAdminOnly=1 or container lacks CAP_SYS_ADMIN)",
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler Copyright (c) 2018-2025 NVIDIA Corporation Version 2025.4.1.0 (build 37053803) (public-release) "
+}

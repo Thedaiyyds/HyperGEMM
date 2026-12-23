@@ -1,0 +1,7 @@
+legacy m16n8k32.f32            | max_c_shift(2^k+1): 23 bits | max_dot_shift(2^16+2^(16-k)): 23 bits
+kind::f8f6f4.m16n8k32.f32      | max_c_shift(2^k+1): 23 bits | max_dot_shift(2^16+2^(16-k)): 23 bits
+kind::mxf8f6f4.sf(0x7f).f32    | max_c_shift(2^k+1): 23 bits | max_dot_shift(2^16+2^(16-k)): 23 bits
+K=128 random compare (131072 elems, full E4M3 range): diff=0/131072 max_abs=0.000e+00 max_rel=0.000e+00 rel_l2=0.000e+00
+legacy m16n8k32.f32            |   19.25 ms |  98.05 TFLOPS
+kind::f8f6f4.m16n8k32.f32      |   19.25 ms |  98.07 TFLOPS
+kind::mxf8f6f4.sf(0x7f).f32    |   11.77 ms | 160.37 TFLOPS

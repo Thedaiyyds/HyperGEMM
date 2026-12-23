@@ -1,0 +1,23 @@
+gauss_llm              K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=3.809e-08 maxAbs=1.950e-07 (leg relL2=3.809e-08) | expsplit_vs_f64: relL2=3.809e-08 (inf=0)
+outlier_50x            K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.138e-07 maxAbs=5.279e-05 (leg relL2=1.138e-07) | expsplit_vs_f64: relL2=1.138e-07 (inf=0)
+gauss_llm              K= 256 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=4.289e-08 maxAbs=2.462e-07 (leg relL2=4.289e-08) | expsplit_vs_f64: relL2=4.289e-08 (inf=0)
+outlier_50x            K= 256 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.119e-07 maxAbs=8.575e-05 (leg relL2=1.119e-07) | expsplit_vs_f64: relL2=1.119e-07 (inf=0)
+gauss_llm              K=2048 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=7.875e-08 maxAbs=1.141e-06 (leg relL2=7.875e-08) | expsplit_vs_f64: relL2=7.875e-08 (inf=0)
+outlier_50x            K=2048 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.541e-07 maxAbs=2.092e-04 (leg relL2=1.541e-07) | expsplit_vs_f64: relL2=1.541e-07 (inf=0)
+gauss_llm              K=4096 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.052e-07 maxAbs=2.188e-06 (leg relL2=1.052e-07) | expsplit_vs_f64: relL2=1.052e-07 (inf=0)
+outlier_50x            K=4096 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.371e-07 maxAbs=1.877e-04 (leg relL2=1.371e-07) | expsplit_vs_f64: relL2=1.371e-07 (inf=0)
+gauss_llm              K=7168 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.381e-07 maxAbs=3.914e-06 (leg relL2=1.381e-07) | expsplit_vs_f64: relL2=1.381e-07 (inf=0)
+outlier_50x            K=7168 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.786e-07 maxAbs=3.023e-04 (leg relL2=1.786e-07) | expsplit_vs_f64: relL2=1.786e-07 (inf=0)
+all_valid_e4m3         K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.045e-07 maxAbs=1.000e+05 (leg relL2=1.045e-07) | expsplit_vs_f64: relL2=1.045e-07 (inf=0)
+all_valid_e4m3         K=2048 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.231e-07 maxAbs=1.440e+05 (leg relL2=1.231e-07) | expsplit_vs_f64: relL2=1.231e-07 (inf=0)
+all_subnormal          K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=0.000e+00 maxAbs=0.000e+00 (leg relL2=0.000e+00) | expsplit_vs_f64: relL2=0.000e+00 (inf=0)
+near_max_448           K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=0.000e+00 maxAbs=0.000e+00 (leg relL2=0.000e+00) | expsplit_vs_f64: relL2=0.000e+00 (inf=0)
+near_max_448           K=4096 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=0.000e+00 maxAbs=0.000e+00 (leg relL2=0.000e+00) | expsplit_vs_f64: relL2=0.000e+00 (inf=0)
+mix_448_sub_cancel     K= 128 N= 16384 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=4.850e-01 maxAbs=1.892e-03 (leg relL2=4.850e-01) | expsplit_vs_f64: relL2=4.850e-01 (inf=0)
+mix_448_sub_cancel     K=2048 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=5.064e-01 maxAbs=7.290e-03 (leg relL2=5.064e-01) | expsplit_vs_f64: relL2=5.064e-01 (inf=0)
+extreme_scales         K= 512 N=  8192 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.157e-07 maxAbs=1.532e+27 (leg relL2=1.157e-07) | expsplit_vs_f64: relL2=1.157e-07 (inf=0)
+   [scale sample t=0] ref64=1.096e-35 leg=1.096e-35 sf7f=1.096e-35 expsplit=1.096e-35
+   [scale sample t=1] ref64=1.364e+14 leg=1.364e+14 sf7f=1.364e+14 expsplit=1.364e+14
+   [scale sample t=2] ref64=1.900e+33 leg=1.900e+33 sf7f=1.900e+33 expsplit=1.900e+33
+nan_and_negzero        K= 256 N=  4096 | sf7f_vs_leg: bit=0 val=0 ulp=0 nan_mm=0 | sf7f_vs_f64: relL2=1.139e-07 maxAbs=1.116e-01 (leg relL2=1.139e-07) | expsplit_vs_f64: relL2=1.139e-07 (inf=0)
+   [NaN/0 sample] nan_ref=16 nan_leg=16 nan_sf7f=16 (bit_diff_f8f6f4=0)

@@ -1,0 +1,4289 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-FP8",
+  "revision": "d206ba732169f29bb77fbf80fc2c4b81d4d30782",
+  "seq0_prompt_ids": [
+    840,
+    20772,
+    279,
+    15134,
+    1056,
+    1614,
+    369,
+    22670,
+    6172,
+    46444,
+    304,
+    2326,
+    22870,
+    13
+  ],
+  "num_layers": 6,
+  "vllm_use_deep_gemm_e8m0_env": "<unset>",
+  "layers": [
+    {
+      "layer": 0,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.010005133547351127,
+          "max_abs": 0.005815302912649534,
+          "cos": 0.9999511087165386,
+          "nonfinite": 0,
+          "ref_norm": 4.224609382256807
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.007855509251830664,
+          "max_abs": 0.005567314290765513,
+          "cos": 0.9999754804180787,
+          "nonfinite": 0,
+          "ref_norm": 2.138820738283235
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.006348649301459384,
+          "max_abs": 0.005815302912649534,
+          "cos": 0.9999857506296308,
+          "nonfinite": 0,
+          "ref_norm": 1.5635098531716425
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0022099619922413874,
+              "max_abs": 0.001953125,
+              "cos": 0.999997572974256,
+              "nonfinite": 0,
+              "ref_norm": 4.217964607582048
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0027002846330948594,
+              "max_abs": 0.0009765625,
+              "cos": 0.99999640786881,
+              "nonfinite": 0,
+              "ref_norm": 2.1311550358738205
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.0,
+              "max_abs": 0.0,
+              "cos": 1.0000000000000004,
+              "nonfinite": 0,
+              "ref_norm": 1.5688599565011725
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.010062448642063522,
+              "max_abs": 0.005815302912649534,
+              "cos": 0.9999508151729326,
+              "nonfinite": 0,
+              "ref_norm": 4.224609382256807
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.007960790449102728,
+              "max_abs": 0.005567314290765513,
+              "cos": 0.9999758783185285,
+              "nonfinite": 0,
+              "ref_norm": 2.138820738283235
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.006348649301459384,
+              "max_abs": 0.005815302912649534,
+              "cos": 0.9999857506296308,
+              "nonfinite": 0,
+              "ref_norm": 1.5635098531716425
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.003880292068923325,
+              "max_abs": 0.00390625,
+              "cos": 0.9999924718448543,
+              "nonfinite": 0,
+              "ref_norm": 4.217964607582048
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.004097211474501166,
+              "max_abs": 0.00390625,
+              "cos": 0.9999916109275724,
+              "nonfinite": 0,
+              "ref_norm": 2.1311550358738205
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.0021659086721043204,
+              "max_abs": 0.0009765625,
+              "cos": 0.9999976634455571,
+              "nonfinite": 0,
+              "ref_norm": 1.5688599565011725
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.010290734132321238,
+              "max_abs": 0.005815302912649534,
+              "cos": 0.9999482486432603,
+              "nonfinite": 0,
+              "ref_norm": 4.224609382256807
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.00822617292844116,
+              "max_abs": 0.005567314290765513,
+              "cos": 0.9999721842026038,
+              "nonfinite": 0,
+              "ref_norm": 2.138820738283235
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.006446581805465831,
+              "max_abs": 0.005815302912649534,
+              "cos": 0.9999846657014947,
+              "nonfinite": 0,
+              "ref_norm": 1.5635098531716425
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.01728425439908742,
+              "max_abs": 0.0078125,
+              "cos": 0.9998507107214826,
+              "nonfinite": 0,
+              "ref_norm": 4.217964607582048
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.012886474424566,
+              "max_abs": 0.0078125,
+              "cos": 0.9999396288987372,
+              "nonfinite": 0,
+              "ref_norm": 2.1311550358738205
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.009986735461582338,
+              "max_abs": 0.0078125,
+              "cos": 0.9999558129166333,
+              "nonfinite": 0,
+              "ref_norm": 1.5688599565011725
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.01457509851466284,
+              "max_abs": 0.00528191591840621,
+              "cos": 0.9998958833385423,
+              "nonfinite": 0,
+              "ref_norm": 4.224609382256807
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.010950960855395814,
+              "max_abs": 0.0022451857092344873,
+              "cos": 0.9999449006282962,
+              "nonfinite": 0,
+              "ref_norm": 2.138820738283235
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.006779998492903694,
+              "max_abs": 0.0019971970873504663,
+              "cos": 0.9999770157100629,
+              "nonfinite": 0,
+              "ref_norm": 1.5635098531716425
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.024240773860958825,
+              "max_abs": 0.015625,
+              "cos": 0.9997149502748263,
+              "nonfinite": 0,
+              "ref_norm": 4.217964607582048
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.01833566042466826,
+              "max_abs": 0.0078125,
+              "cos": 0.9998531079445113,
+              "nonfinite": 0,
+              "ref_norm": 2.1311550358738205
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.017035872494495494,
+              "max_abs": 0.015625,
+              "cos": 0.9999317040523859,
+              "nonfinite": 0,
+              "ref_norm": 1.5688599565011725
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.022332325442262466,
+              "max_abs": 0.009809697087350466,
+              "cos": 0.9997675035213088,
+              "nonfinite": 0,
+              "ref_norm": 4.224609382256807
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.01678922924493278,
+              "max_abs": 0.003917304548241463,
+              "cos": 0.9998632481103226,
+              "nonfinite": 0,
+              "ref_norm": 2.138820738283235
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.01343387276103242,
+              "max_abs": 0.009809697087350466,
+              "cos": 0.9999505760533325,
+              "nonfinite": 0,
+              "ref_norm": 1.5635098531716425
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999999,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0062320608474388745,
+            "max_abs": 0.015625,
+            "cos": 0.999980828998324,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.007458856383105833,
+            "max_abs": 0.015625,
+            "cos": 0.9999800290164375,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.004936743269800168,
+            "max_abs": 0.0078125,
+            "cos": 0.9999923195559746,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.875,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0062277899948431185,
+            "max_abs": 0.015625,
+            "cos": 0.999980828998324,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.007429572985712133,
+            "max_abs": 0.015625,
+            "cos": 0.9999800290164375,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0049516449850847966,
+            "max_abs": 0.0078125,
+            "cos": 0.9999923195559746,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.859375,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006241958013186333,
+            "max_abs": 0.015625,
+            "cos": 0.9999807705747327,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.007476761573682836,
+            "max_abs": 0.015625,
+            "cos": 0.9999804124497575,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0049516449850847966,
+            "max_abs": 0.0078125,
+            "cos": 0.9999923195559746,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0014230633711327578,
+            "max_abs": 0.0009765625,
+            "cos": 0.9999989883506214,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.002180523075965527,
+            "max_abs": 0.0009765625,
+            "cos": 0.999997639192469,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.859375,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006389416336191465,
+            "max_abs": 0.015625,
+            "cos": 0.9999798585240463,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.007788002930248584,
+            "max_abs": 0.015625,
+            "cos": 0.9999783519979001,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.004869144843880938,
+            "max_abs": 0.0078125,
+            "cos": 0.999992260456649,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0024589894564928847,
+            "max_abs": 0.001953125,
+            "cos": 0.9999969790021723,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0029195055676096027,
+            "max_abs": 0.001953125,
+            "cos": 0.9999957716948007,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0016031066891065734,
+            "max_abs": 0.001953125,
+            "cos": 0.9999987271613852,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.859375,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.008329239115423688,
+            "max_abs": 0.0078125,
+            "cos": 0.999965462192841,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.007800263742651461,
+            "max_abs": 0.001953125,
+            "cos": 0.9999712022639619,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0045538475966048035,
+            "max_abs": 0.00390625,
+            "cos": 0.9999897695110342,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.009862119636375942,
+            "max_abs": 0.015625,
+            "cos": 0.9999513793796557,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.01004300829507318,
+            "max_abs": 0.015625,
+            "cos": 0.9999661350628148,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.006425173996516969,
+            "max_abs": 0.0078125,
+            "cos": 0.9999824278597552,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.875,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.012538625321247904,
+            "max_abs": 0.0078125,
+            "cos": 0.9999237749306207,
+            "nonfinite": 0,
+            "ref_norm": 7.662969260494378
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.01199337106466165,
+            "max_abs": 0.0078125,
+            "cos": 0.9999304221195531,
+            "nonfinite": 0,
+            "ref_norm": 3.0884630740800296
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.008191562696684973,
+            "max_abs": 0.0078125,
+            "cos": 0.9999781919843931,
+            "nonfinite": 0,
+            "ref_norm": 2.4726181359022132
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.013659423574870768,
+            "max_abs": 0.015625,
+            "cos": 0.999907807668825,
+            "nonfinite": 0,
+            "ref_norm": 7.65771780147327
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.013631292007141095,
+            "max_abs": 0.015625,
+            "cos": 0.9999258182498496,
+            "nonfinite": 0,
+            "ref_norm": 3.076337798181314
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.010958269627785447,
+            "max_abs": 0.015625,
+            "cos": 0.9999706395568759,
+            "nonfinite": 0,
+            "ref_norm": 2.480081811741754
+          },
+          "pos0_in_absmax": 1.4453125,
+          "pos0_h_out_absmax": 1.875,
+          "pos0_margin_8_9": 0.05749082565307617,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.013698168529112752,
+            "max_abs": 0.015625,
+            "cos": 0.9999075010366183,
+            "nonfinite": 0,
+            "ref_norm": 7.645644067505185
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.013730309187736652,
+            "max_abs": 0.015625,
+            "cos": 0.9999244454072764,
+            "nonfinite": 0,
+            "ref_norm": 3.0949367081200814
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.011045115780117722,
+            "max_abs": 0.015625,
+            "cos": 0.9999706395568759,
+            "nonfinite": 0,
+            "ref_norm": 2.4605812861604157
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.009869993751040574,
+            "max_abs": 0.015625,
+            "cos": 0.9999512950647992,
+            "nonfinite": 0,
+            "ref_norm": 7.658494825090175
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.010103106952832315,
+            "max_abs": 0.015625,
+            "cos": 0.9999660094520579,
+            "nonfinite": 0,
+            "ref_norm": 3.0939414867610364
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.0064412465189724365,
+            "max_abs": 0.0078125,
+            "cos": 0.9999824278597552,
+            "nonfinite": 0,
+            "ref_norm": 2.473893386800525
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        }
+      }
+    },
+    {
+      "layer": 1,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.002564320571317812,
+          "max_abs": 0.29150092961347696,
+          "cos": 0.9999995175929873,
+          "nonfinite": 0,
+          "ref_norm": 122.20963230181611
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.002483453465356661,
+          "max_abs": 0.29150092961347696,
+          "cos": 0.9999997358316227,
+          "nonfinite": 0,
+          "ref_norm": 122.15000006018255
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.016840640369204816,
+          "max_abs": 0.001396639534211104,
+          "cos": 0.9998685093256929,
+          "nonfinite": 0,
+          "ref_norm": 1.040098418570179
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.00024933494451890936,
+              "max_abs": 0.001953125,
+              "cos": 0.9999999689160995,
+              "nonfinite": 0,
+              "ref_norm": 122.49905611438847
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0,
+              "max_abs": 0.0,
+              "cos": 1.0000000000000002,
+              "nonfinite": 0,
+              "ref_norm": 122.44003750876679
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.00423078477415553,
+              "max_abs": 0.00048828125,
+              "cos": 0.9999910502864757,
+              "nonfinite": 0,
+              "ref_norm": 1.0352360005577939
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.002564713657409305,
+              "max_abs": 0.29150092961347696,
+              "cos": 0.9999995173161228,
+              "nonfinite": 0,
+              "ref_norm": 122.20963230181611
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.002483453465356661,
+              "max_abs": 0.29150092961347696,
+              "cos": 0.9999997358316227,
+              "nonfinite": 0,
+              "ref_norm": 122.15000006018255
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.017090001707978968,
+              "max_abs": 0.001518709846711104,
+              "cos": 0.9998642365602469,
+              "nonfinite": 0,
+              "ref_norm": 1.040098418570179
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.00041861672264564896,
+              "max_abs": 0.0078125,
+              "cos": 0.9999999123804728,
+              "nonfinite": 0,
+              "ref_norm": 122.49905611438847
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.00032171537536492467,
+              "max_abs": 0.0078125,
+              "cos": 0.9999999482506094,
+              "nonfinite": 0,
+              "ref_norm": 122.44003750876679
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.004936293433496528,
+              "max_abs": 0.00048828125,
+              "cos": 0.9999878220810929,
+              "nonfinite": 0,
+              "ref_norm": 1.0352360005577939
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.0025762976122119296,
+              "max_abs": 0.29150092961347696,
+              "cos": 0.9999994844093538,
+              "nonfinite": 0,
+              "ref_norm": 122.20963230181611
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.002494308382744969,
+              "max_abs": 0.29150092961347696,
+              "cos": 0.9999997053953499,
+              "nonfinite": 0,
+              "ref_norm": 122.15000006018255
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.017166946639484454,
+              "max_abs": 0.001518709846711104,
+              "cos": 0.9998625120766989,
+              "nonfinite": 0,
+              "ref_norm": 1.040098418570179
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0286412476042479,
+              "max_abs": 3.5,
+              "cos": 0.999996779586312,
+              "nonfinite": 0,
+              "ref_norm": 122.49905611438847
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.028638682704641132,
+              "max_abs": 3.5,
+              "cos": 0.9999975476918663,
+              "nonfinite": 0,
+              "ref_norm": 122.44003750876679
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.025176377283879846,
+              "max_abs": 0.001953125,
+              "cos": 0.9996837491238659,
+              "nonfinite": 0,
+              "ref_norm": 1.0352360005577939
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.03107596292889296,
+              "max_abs": 3.791500929613477,
+              "cos": 0.999996546474413,
+              "nonfinite": 0,
+              "ref_norm": 122.20963230181611
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.03108251906330016,
+              "max_abs": 3.791500929613477,
+              "cos": 0.9999972960617635,
+              "nonfinite": 0,
+              "ref_norm": 122.15000006018255
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.01966138075031586,
+              "max_abs": 0.001637012772858805,
+              "cos": 0.9998247736139692,
+              "nonfinite": 0,
+              "ref_norm": 1.040098418570179
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.04088161691296463,
+              "max_abs": 5.0,
+              "cos": 0.999992469337934,
+              "nonfinite": 0,
+              "ref_norm": 122.49905611438847
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.040882691121415946,
+              "max_abs": 5.0,
+              "cos": 0.9999939319864302,
+              "nonfinite": 0,
+              "ref_norm": 122.44003750876679
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.03331240460596668,
+              "max_abs": 0.00390625,
+              "cos": 0.9994451843827563,
+              "nonfinite": 0,
+              "ref_norm": 1.0352360005577939
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.043350813701478134,
+              "max_abs": 5.291500929613477,
+              "cos": 0.9999918429500948,
+              "nonfinite": 0,
+              "ref_norm": 122.20963230181611
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.04335872713351275,
+              "max_abs": 5.291500929613477,
+              "cos": 0.9999933763828714,
+              "nonfinite": 0,
+              "ref_norm": 122.15000006018255
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.028056168441950028,
+              "max_abs": 0.002706708908563067,
+              "cos": 0.9996213275097434,
+              "nonfinite": 0,
+              "ref_norm": 1.040098418570179
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.004466598963199111,
+            "max_abs": 0.5,
+            "cos": 0.9999982408494549,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0041515833995314395,
+            "max_abs": 0.5,
+            "cos": 0.9999997257596274,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.009418482303594935,
+            "max_abs": 0.015625,
+            "cos": 0.9999600728979184,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.0625,
+          "pos0_h_out_absmax": 121.5,
+          "pos0_margin_8_9": 0.02468109130859375,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.008812189102172852,
+              "cand_margin_8_9": 0.00350189208984375
+            }
+          ]
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0044847866800418355,
+            "max_abs": 0.5,
+            "cos": 0.9999982408494549,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.004168613296954672,
+            "max_abs": 0.5,
+            "cos": 0.9999997257596274,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.009446971495173602,
+            "max_abs": 0.015625,
+            "cos": 0.9999600728979184,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999999,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.0625,
+          "pos0_h_out_absmax": 122.0,
+          "pos0_margin_8_9": 0.02216482162475586,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00350189208984375,
+              "cand_margin_8_9": 0.008812189102172852
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.004472590313868324,
+            "max_abs": 0.5,
+            "cos": 0.9999982765642706,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.00415691503028145,
+            "max_abs": 0.5,
+            "cos": 0.9999997617424875,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.009181430836800192,
+            "max_abs": 0.015625,
+            "cos": 0.9999632986087399,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0006806465412105375,
+            "max_abs": 0.0078125,
+            "cos": 0.9999997683696137,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.000428303260349063,
+            "max_abs": 0.0078125,
+            "cos": 0.9999999082825358,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0035538142530471962,
+            "max_abs": 0.001953125,
+            "cos": 0.9999937152290692,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.0625,
+          "pos0_h_out_absmax": 122.0,
+          "pos0_margin_8_9": 0.028288841247558594,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00350189208984375,
+              "cand_margin_8_9": 0.007459402084350586
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.004492900416441811,
+            "max_abs": 0.5,
+            "cos": 0.9999981890051614,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.00417756845986403,
+            "max_abs": 0.5,
+            "cos": 0.9999996809523214,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.009888140387897768,
+            "max_abs": 0.015625,
+            "cos": 0.9999554045467955,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.000883641838044055,
+            "max_abs": 0.0078125,
+            "cos": 0.9999996095943695,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0005209465483402742,
+            "max_abs": 0.0078125,
+            "cos": 0.9999998643088078,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0054105223775358065,
+            "max_abs": 0.001953125,
+            "cos": 0.9999853707181608,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.0625,
+          "pos0_h_out_absmax": 122.0,
+          "pos0_margin_8_9": 0.023580074310302734,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00350189208984375,
+              "cand_margin_8_9": 0.007953643798828125
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.032760577860997786,
+            "max_abs": 4.0,
+            "cos": 0.9999917008858206,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.032829797180572357,
+            "max_abs": 4.0,
+            "cos": 0.9999970493757241,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.008756828442281643,
+            "max_abs": 0.00390625,
+            "cos": 0.9999616803826448,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.028548018083780435,
+            "max_abs": 3.5,
+            "cos": 0.9999934402747626,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.028621420802008826,
+            "max_abs": 3.5,
+            "cos": 0.9999971228250467,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.011436519854369697,
+            "max_abs": 0.015625,
+            "cos": 0.9999397321432987,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.0625,
+          "pos0_h_out_absmax": 125.5,
+          "pos0_margin_8_9": 0.004677772521972656,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00350189208984375,
+              "cand_margin_8_9": 0.018414735794067383
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.040953035158250994,
+            "max_abs": 5.0,
+            "cos": 0.9999810918434296,
+            "nonfinite": 0,
+            "ref_norm": 122.43921309828539
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0410487253702237,
+            "max_abs": 5.0,
+            "cos": 0.9999890335223982,
+            "nonfinite": 0,
+            "ref_norm": 122.0055534022538
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.013936738364837636,
+            "max_abs": 0.015625,
+            "cos": 0.9999188748731509,
+            "nonfinite": 0,
+            "ref_norm": 3.1059156193444935
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.036724530194073166,
+            "max_abs": 4.5,
+            "cos": 0.9999833000651855,
+            "nonfinite": 0,
+            "ref_norm": 122.93777805937216
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.03681846070756602,
+            "max_abs": 4.5,
+            "cos": 0.9999893674726206,
+            "nonfinite": 0,
+            "ref_norm": 122.50602318921256
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.017502298497791714,
+            "max_abs": 0.03125,
+            "cos": 0.9998839748717284,
+            "nonfinite": 0,
+            "ref_norm": 3.11531044775256
+          },
+          "pos0_in_absmax": 4.03125,
+          "pos0_h_out_absmax": 126.5,
+          "pos0_margin_8_9": 0.004401683807373047,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 8,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00350189208984375,
+              "cand_margin_8_9": 0.012220382690429688
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.035437384775192364,
+            "max_abs": 4.5,
+            "cos": 0.9999835502767861,
+            "nonfinite": 0,
+            "ref_norm": 127.39430302755515
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.03551917663417993,
+            "max_abs": 4.5,
+            "cos": 0.9999895530484293,
+            "nonfinite": 0,
+            "ref_norm": 126.97968659530216
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.0175730416580971,
+            "max_abs": 0.03125,
+            "cos": 0.9998875932547832,
+            "nonfinite": 0,
+            "ref_norm": 3.088096958575937
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.027762423461859538,
+            "max_abs": 3.5,
+            "cos": 0.9999935560635814,
+            "nonfinite": 0,
+            "ref_norm": 126.41823854030578
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.027828193444463186,
+            "max_abs": 3.5,
+            "cos": 0.999997197073407,
+            "nonfinite": 0,
+            "ref_norm": 125.99963052705962
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.01121892133554992,
+            "max_abs": 0.015625,
+            "cos": 0.9999434407922938,
+            "nonfinite": 0,
+            "ref_norm": 3.1051430442023595
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        }
+      }
+    },
+    {
+      "layer": 2,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.0020906852503934344,
+          "max_abs": 1.331772304846254,
+          "cos": 0.9999999851626706,
+          "nonfinite": 0,
+          "ref_norm": 639.1135580950277
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.0020848950224688543,
+          "max_abs": 1.331772304846254,
+          "cos": 0.9999999976133379,
+          "nonfinite": 0,
+          "ref_norm": 639.0929559028222
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.0178124151064133,
+          "max_abs": 0.002259918106996328,
+          "cos": 0.9998481159333641,
+          "nonfinite": 0,
+          "ref_norm": 1.3120994981166516
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 4.718559763308861e-05,
+              "max_abs": 0.00390625,
+              "cos": 0.9999999988867596,
+              "nonfinite": 0,
+              "ref_norm": 640.4451904688992
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 7.348822519451137e-06,
+              "max_abs": 0.00390625,
+              "cos": 0.9999999999729974,
+              "nonfinite": 0,
+              "ref_norm": 640.4246643040551
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.011340954798557136,
+              "max_abs": 0.00390625,
+              "cos": 0.9999393812819741,
+              "nonfinite": 0,
+              "ref_norm": 1.307072635711783
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.0020907459147716818,
+              "max_abs": 1.331772304846254,
+              "cos": 0.9999999850065481,
+              "nonfinite": 0,
+              "ref_norm": 639.1135580950277
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.00208489403233089,
+              "max_abs": 1.331772304846254,
+              "cos": 0.9999999976002459,
+              "nonfinite": 0,
+              "ref_norm": 639.0929559028222
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.01894264130709022,
+              "max_abs": 0.004377061245534497,
+              "cos": 0.9998413104777275,
+              "nonfinite": 0,
+              "ref_norm": 1.3120994981166516
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0001008584541996223,
+              "max_abs": 0.015625,
+              "cos": 0.9999999949137873,
+              "nonfinite": 0,
+              "ref_norm": 640.4451904688992
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 8.407730121791533e-05,
+              "max_abs": 0.015625,
+              "cos": 0.9999999964655059,
+              "nonfinite": 0,
+              "ref_norm": 640.4246643040551
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.011676578492611835,
+              "max_abs": 0.00390625,
+              "cos": 0.9999353644690914,
+              "nonfinite": 0,
+              "ref_norm": 1.307072635711783
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.00209136682019556,
+              "max_abs": 1.331772304846254,
+              "cos": 0.9999999838359532,
+              "nonfinite": 0,
+              "ref_norm": 639.1135580950277
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.002085377664034243,
+              "max_abs": 1.331772304846254,
+              "cos": 0.9999999967320754,
+              "nonfinite": 0,
+              "ref_norm": 639.0929559028222
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.019177288646873313,
+              "max_abs": 0.004377061245534497,
+              "cos": 0.9998364662606364,
+              "nonfinite": 0,
+              "ref_norm": 1.3120994981166516
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0437524401920092,
+              "max_abs": 28.0,
+              "cos": 0.999999886468732,
+              "nonfinite": 0,
+              "ref_norm": 640.4451904688992
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.04375298817660819,
+              "max_abs": 28.0,
+              "cos": 0.9999999870492703,
+              "nonfinite": 0,
+              "ref_norm": 640.4246643040551
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.028593417956815675,
+              "max_abs": 0.00390625,
+              "cos": 0.999629339387692,
+              "nonfinite": 0,
+              "ref_norm": 1.307072635711783
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.04592687491445148,
+              "max_abs": 29.331772304846254,
+              "cos": 0.9999998934553785,
+              "nonfinite": 0,
+              "ref_norm": 639.1135580950277
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.045927819169229334,
+              "max_abs": 29.331772304846254,
+              "cos": 0.9999999902157657,
+              "nonfinite": 0,
+              "ref_norm": 639.0929559028222
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.02059068893913665,
+              "max_abs": 0.003435438754465503,
+              "cos": 0.9997990729541468,
+              "nonfinite": 0,
+              "ref_norm": 1.3120994981166516
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.031256414305078466,
+              "max_abs": 20.0,
+              "cos": 0.9999995135814606,
+              "nonfinite": 0,
+              "ref_norm": 640.4451904688992
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.031255665221684076,
+              "max_abs": 20.0,
+              "cos": 0.9999995960352861,
+              "nonfinite": 0,
+              "ref_norm": 640.4246643040551
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.03489462748446747,
+              "max_abs": 0.00390625,
+              "cos": 0.9994246220737956,
+              "nonfinite": 0,
+              "ref_norm": 1.307072635711783
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.033403923589902046,
+              "max_abs": 21.331772304846254,
+              "cos": 0.9999995181760711,
+              "nonfinite": 0,
+              "ref_norm": 639.1135580950277
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.03340375302498279,
+              "max_abs": 21.331772304846254,
+              "cos": 0.9999995937507244,
+              "nonfinite": 0,
+              "ref_norm": 639.0929559028222
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.02851413612213123,
+              "max_abs": 0.003435438754465503,
+              "cos": 0.9996020472847673,
+              "nonfinite": 0,
+              "ref_norm": 1.3120994981166516
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000004,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000004,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0004036037745091652,
+            "max_abs": 0.03125,
+            "cos": 0.9999999185520577,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.00015148039261335573,
+            "max_abs": 0.03125,
+            "cos": 0.9999999885272304,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.010331949896931801,
+            "max_abs": 0.00390625,
+            "cos": 0.9999482553409815,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 760.0,
+          "pos0_margin_8_9": 0.00045871734619140625,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.029605865478515625,
+              "cand_margin_8_9": 0.010567665100097656
+            }
+          ]
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0004036039519807198,
+            "max_abs": 0.03125,
+            "cos": 0.9999999185520577,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.00015148052727958139,
+            "max_abs": 0.03125,
+            "cos": 0.9999999885272304,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010313854158790799,
+            "max_abs": 0.00390625,
+            "cos": 0.9999482553409815,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999999,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999998,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 760.0,
+          "pos0_margin_8_9": 0.00110626220703125,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.010567665100097656,
+              "cand_margin_8_9": 0.029605865478515625
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0004097039082996487,
+            "max_abs": 0.0625,
+            "cos": 0.9999999160716307,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.00016576580545064426,
+            "max_abs": 0.0625,
+            "cos": 0.9999999862608637,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010000782297411059,
+            "max_abs": 0.0078125,
+            "cos": 0.9999506114629875,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.00021680740143305071,
+            "max_abs": 0.0625,
+            "cos": 0.9999999764980557,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.00011718469845208544,
+            "max_abs": 0.0625,
+            "cos": 0.9999999931344444,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.008313736815419068,
+            "max_abs": 0.0078125,
+            "cos": 0.9999656346360783,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 760.0,
+          "pos0_margin_8_9": 0.0017719268798828125,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.010567665100097656,
+              "cand_margin_8_9": 0.01922011375427246
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0004094190069826222,
+            "max_abs": 0.03125,
+            "cos": 0.9999999161881546,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.000160476194436798,
+            "max_abs": 0.03125,
+            "cos": 0.9999999871241554,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010115936493175886,
+            "max_abs": 0.00390625,
+            "cos": 0.999950103749093,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0002454223865888864,
+            "max_abs": 0.015625,
+            "cos": 0.9999999698839258,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.00012392100852169781,
+            "max_abs": 0.015625,
+            "cos": 0.9999999923217938,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.009108859564684515,
+            "max_abs": 0.00390625,
+            "cos": 0.9999585245474205,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 760.0,
+          "pos0_margin_8_9": 0.0015034675598144531,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.010567665100097656,
+              "cand_margin_8_9": 0.017582416534423828
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.04209578586888544,
+            "max_abs": 32.0,
+            "cos": 0.9999994787028395,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.04210062011897554,
+            "max_abs": 32.0,
+            "cos": 0.99999986344699,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010974579371053348,
+            "max_abs": 0.00390625,
+            "cos": 0.9999414917941749,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.04209464663997985,
+            "max_abs": 32.0,
+            "cos": 0.9999995062176178,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.04210016013234845,
+            "max_abs": 32.0,
+            "cos": 0.9999998446061175,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.013473908819848076,
+            "max_abs": 0.0048828125,
+            "cos": 0.9999092250942061,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 792.0,
+          "pos0_margin_8_9": 0.0022034645080566406,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 2,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 7,
+              "overlap": 7,
+              "ref_margin_8_9": 0.0016672611236572266,
+              "cand_margin_8_9": 0.012070655822753906
+            },
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.010567665100097656,
+              "cand_margin_8_9": 0.007913827896118164
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 7,
+              "overlap": 7,
+              "ref_margin_8_9": 0.002081632614135742,
+              "cand_margin_8_9": 0.012070655822753906
+            }
+          ]
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.11574275472471862,
+            "max_abs": 88.0,
+            "cos": 0.9999963919954905,
+            "nonfinite": 0,
+            "ref_norm": 760.724244379011
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.11576131680702391,
+            "max_abs": 88.0,
+            "cos": 0.9999984158207507,
+            "nonfinite": 0,
+            "ref_norm": 760.5958578993561
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.01633211055675035,
+            "max_abs": 0.03125,
+            "cos": 0.9999045904136707,
+            "nonfinite": 0,
+            "ref_norm": 3.9717003937361586
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.11574210266321941,
+            "max_abs": 88.0,
+            "cos": 0.9999964087594553,
+            "nonfinite": 0,
+            "ref_norm": 760.7245788826078
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.11576088289165232,
+            "max_abs": 88.0,
+            "cos": 0.9999983579411397,
+            "nonfinite": 0,
+            "ref_norm": 760.5965340698602
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.018495697236923275,
+            "max_abs": 0.03125,
+            "cos": 0.9998529071736375,
+            "nonfinite": 0,
+            "ref_norm": 3.9647442188595354
+          },
+          "pos0_in_absmax": 154.0,
+          "pos0_h_out_absmax": 848.0,
+          "pos0_margin_8_9": 0.0013322830200195312,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 9,
+              "overlap": 7,
+              "ref_margin_8_9": 0.010567665100097656,
+              "cand_margin_8_9": 0.023146390914916992
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.10373972958872071,
+            "max_abs": 88.0,
+            "cos": 0.9999964277600996,
+            "nonfinite": 0,
+            "ref_norm": 848.7461023962107
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.10375303283591711,
+            "max_abs": 88.0,
+            "cos": 0.9999983605440823,
+            "nonfinite": 0,
+            "ref_norm": 848.631821780624
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.018509530813776428,
+            "max_abs": 0.03125,
+            "cos": 0.9998595320991976,
+            "nonfinite": 0,
+            "ref_norm": 3.936713432527387
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.040395856071988666,
+            "max_abs": 32.0,
+            "cos": 0.9999995105759787,
+            "nonfinite": 0,
+            "ref_norm": 792.73771082777
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.040400556668229635,
+            "max_abs": 32.0,
+            "cos": 0.9999998431741417,
+            "nonfinite": 0,
+            "ref_norm": 792.6148442340024
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.012706176121051217,
+            "max_abs": 0.0078125,
+            "cos": 0.999919616536173,
+            "nonfinite": 0,
+            "ref_norm": 3.964114036202027
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        }
+      }
+    },
+    {
+      "layer": 3,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.0028062515802710123,
+          "max_abs": 1.1051087519749103,
+          "cos": 0.9999999129302225,
+          "nonfinite": 0,
+          "ref_norm": 397.687828099288
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.0027809284082124124,
+          "max_abs": 1.1051087519749103,
+          "cos": 0.9999999823672905,
+          "nonfinite": 0,
+          "ref_norm": 397.6118981443869
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.0200113991656406,
+          "max_abs": 0.0020443395448114035,
+          "cos": 0.9997998985441412,
+          "nonfinite": 0,
+          "ref_norm": 1.1676086990379062
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.00014298614927472214,
+              "max_abs": 0.00390625,
+              "cos": 0.999999989777482,
+              "nonfinite": 0,
+              "ref_norm": 396.5841894438677
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0,
+              "max_abs": 0.0,
+              "cos": 0.9999999999999999,
+              "nonfinite": 0,
+              "ref_norm": 396.50868488258243
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.0,
+              "max_abs": 0.0,
+              "cos": 1.0,
+              "nonfinite": 0,
+              "ref_norm": 1.1667427952854552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.0028068848201052497,
+              "max_abs": 1.1051087519749103,
+              "cos": 0.9999999110039722,
+              "nonfinite": 0,
+              "ref_norm": 397.687828099288
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.0027809284082124124,
+              "max_abs": 1.1051087519749103,
+              "cos": 0.9999999823672905,
+              "nonfinite": 0,
+              "ref_norm": 397.6118981443869
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.0200113991656406,
+              "max_abs": 0.0020443395448114035,
+              "cos": 0.9997998985441412,
+              "nonfinite": 0,
+              "ref_norm": 1.1676086990379062
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.00024727515537980167,
+              "max_abs": 0.03125,
+              "cos": 0.9999999694287983,
+              "nonfinite": 0,
+              "ref_norm": 396.5841894438677
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.000188052992513499,
+              "max_abs": 0.03125,
+              "cos": 0.9999999823194784,
+              "nonfinite": 0,
+              "ref_norm": 396.50868488258243
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.004131251111211562,
+              "max_abs": 0.0009765625,
+              "cos": 0.9999915088182987,
+              "nonfinite": 0,
+              "ref_norm": 1.1667427952854552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.002810402522617052,
+              "max_abs": 1.1051087519749103,
+              "cos": 0.9999999058009793,
+              "nonfinite": 0,
+              "ref_norm": 397.687828099288
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.0027835288683989395,
+              "max_abs": 1.1051087519749103,
+              "cos": 0.9999999798755622,
+              "nonfinite": 0,
+              "ref_norm": 397.6118981443869
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.020364186667827883,
+              "max_abs": 0.0021664098573114035,
+              "cos": 0.9997929765512329,
+              "nonfinite": 0,
+              "ref_norm": 1.1676086990379062
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.025247207977567188,
+              "max_abs": 10.0,
+              "cos": 0.9999997274363153,
+              "nonfinite": 0,
+              "ref_norm": 396.5841894438677
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.025245271431810684,
+              "max_abs": 10.0,
+              "cos": 0.9999999752927081,
+              "nonfinite": 0,
+              "ref_norm": 396.50868488258243
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.03330528718878383,
+              "max_abs": 0.00390625,
+              "cos": 0.9994650096644889,
+              "nonfinite": 0,
+              "ref_norm": 1.1667427952854552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.02240013195356321,
+              "max_abs": 8.89489124802509,
+              "cos": 0.9999997992062959,
+              "nonfinite": 0,
+              "ref_norm": 397.687828099288
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.02239991904950977,
+              "max_abs": 8.89489124802509,
+              "cos": 0.999999993603725,
+              "nonfinite": 0,
+              "ref_norm": 397.6118981443869
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.02683365622098446,
+              "max_abs": 0.0026704728319563355,
+              "cos": 0.9996542481175843,
+              "nonfinite": 0,
+              "ref_norm": 1.1676086990379062
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.03534899654906562,
+              "max_abs": 14.0,
+              "cos": 0.9999978972754872,
+              "nonfinite": 0,
+              "ref_norm": 396.5841894438677
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.035347127057144406,
+              "max_abs": 14.0,
+              "cos": 0.9999984177476702,
+              "nonfinite": 0,
+              "ref_norm": 396.50868488258243
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.04249883627848419,
+              "max_abs": 0.00390625,
+              "cos": 0.999097173730122,
+              "nonfinite": 0,
+              "ref_norm": 1.1667427952854552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.03247559810049694,
+              "max_abs": 12.89489124802509,
+              "cos": 0.9999980734281135,
+              "nonfinite": 0,
+              "ref_norm": 397.687828099288
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.0324739719095734,
+              "max_abs": 12.89489124802509,
+              "cos": 0.9999985616073166,
+              "nonfinite": 0,
+              "ref_norm": 397.6118981443869
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.03772424431003378,
+              "max_abs": 0.003896241063717387,
+              "cos": 0.9992903508543152,
+              "nonfinite": 0,
+              "ref_norm": 1.1676086990379062
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999999,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.006947161323471795,
+            "max_abs": 8.0,
+            "cos": 0.9999998984785946,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.006940488754648046,
+            "max_abs": 8.0,
+            "cos": 0.9999999590450254,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.010629597545972952,
+            "max_abs": 0.015625,
+            "cos": 0.9999451722687573,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1160.0,
+          "pos0_margin_8_9": 0.003315448760986328,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006899332178949413,
+            "max_abs": 8.0,
+            "cos": 0.9999998984785946,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892691082223198,
+            "max_abs": 8.0,
+            "cos": 0.9999999590450254,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010610799310631734,
+            "max_abs": 0.015625,
+            "cos": 0.9999451722687573,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.0033669471740722656,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006899981718120061,
+            "max_abs": 8.0,
+            "cos": 0.9999998924471416,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892629141931314,
+            "max_abs": 8.0,
+            "cos": 0.9999999594016854,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010331702446243188,
+            "max_abs": 0.0078125,
+            "cos": 0.9999477842420694,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0002368494697899547,
+            "max_abs": 0.03125,
+            "cos": 0.9999999719511948,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 6.122170713115601e-05,
+            "max_abs": 0.015625,
+            "cos": 0.9999999981259512,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.009361497166833323,
+            "max_abs": 0.0078125,
+            "cos": 0.9999562087379417,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.0035181045532226562,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006900293358512228,
+            "max_abs": 8.0,
+            "cos": 0.9999998907347851,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892965210828402,
+            "max_abs": 8.0,
+            "cos": 0.9999999566391501,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010034414154187083,
+            "max_abs": 0.0078125,
+            "cos": 0.9999506748780074,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.00025983710295999514,
+            "max_abs": 0.03125,
+            "cos": 0.9999999662423571,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0001040820959638165,
+            "max_abs": 0.03125,
+            "cos": 0.9999999945834617,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.009886897160928648,
+            "max_abs": 0.0078125,
+            "cos": 0.999951181112535,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.0034956932067871094,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.03447889272985248,
+            "max_abs": 40.0,
+            "cos": 0.9999996905109566,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0344820201634863,
+            "max_abs": 40.0,
+            "cos": 0.9999999413091968,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.011705963903856255,
+            "max_abs": 0.0078125,
+            "cos": 0.9999351050977711,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.041651928984201864,
+            "max_abs": 48.0,
+            "cos": 0.9999995628453819,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0416567503877815,
+            "max_abs": 48.0,
+            "cos": 0.9999998863605216,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.014525785590742357,
+            "max_abs": 0.015625,
+            "cos": 0.9998948864386679,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1200.0,
+          "pos0_margin_8_9": 0.00400543212890625,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.08273193828282892,
+            "max_abs": 96.0,
+            "cos": 0.9999978544403546,
+            "nonfinite": 0,
+            "ref_norm": 1160.9860076375494
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.08274317973806602,
+            "max_abs": 96.0,
+            "cos": 0.9999989257771444,
+            "nonfinite": 0,
+            "ref_norm": 1160.8104363888083
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.017324005496227937,
+            "max_abs": 0.03125,
+            "cos": 0.9998790162564719,
+            "nonfinite": 0,
+            "ref_norm": 5.122545476741405
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0902404338987929,
+            "max_abs": 104.0,
+            "cos": 0.9999974502441408,
+            "nonfinite": 0,
+            "ref_norm": 1152.9929634339912
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.09025319002723152,
+            "max_abs": 104.0,
+            "cos": 0.9999986892486858,
+            "nonfinite": 0,
+            "ref_norm": 1152.8161813806578
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.019387207284706373,
+            "max_abs": 0.03125,
+            "cos": 0.9998289832441958,
+            "nonfinite": 0,
+            "ref_norm": 5.113486355264661
+          },
+          "pos0_in_absmax": 110.0,
+          "pos0_h_out_absmax": 1256.0,
+          "pos0_margin_8_9": 0.004613399505615234,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": false,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": false,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 10,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00396728515625,
+              "cand_margin_8_9": 0.007578849792480469
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 10,
+              "overlap": 7,
+              "ref_margin_8_9": 0.0067615509033203125,
+              "cand_margin_8_9": 0.007578849792480469
+            }
+          ]
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.08277359148512553,
+            "max_abs": 104.0,
+            "cos": 0.9999974210474432,
+            "nonfinite": 0,
+            "ref_norm": 1257.0040258510699
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.08278310672493654,
+            "max_abs": 104.0,
+            "cos": 0.9999986846190415,
+            "nonfinite": 0,
+            "ref_norm": 1256.8432644701577
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.0192230905976948,
+            "max_abs": 0.03125,
+            "cos": 0.9998356170111864,
+            "nonfinite": 0,
+            "ref_norm": 5.082857022176781
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": false,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.03998701391567102,
+            "max_abs": 48.0,
+            "cos": 0.9999995466694677,
+            "nonfinite": 0,
+            "ref_norm": 1201.0047377586777
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.03999098448522854,
+            "max_abs": 48.0,
+            "cos": 0.9999998853389211,
+            "nonfinite": 0,
+            "ref_norm": 1200.8354813044327
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.013539712313037546,
+            "max_abs": 0.0078125,
+            "cos": 0.9999091488985928,
+            "nonfinite": 0,
+            "ref_norm": 5.108425884504899
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        }
+      }
+    },
+    {
+      "layer": 4,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.02470532152235866,
+          "max_abs": 0.005906202429592611,
+          "cos": 0.9996980426580933,
+          "nonfinite": 0,
+          "ref_norm": 6.4627387139674415
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.005897801026727619,
+          "max_abs": 0.0005636639056693371,
+          "cos": 0.9999923734802263,
+          "nonfinite": 0,
+          "ref_norm": 0.7903201161617718
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.021132666500980567,
+          "max_abs": 0.0025343192260638414,
+          "cos": 0.9997931239701734,
+          "nonfinite": 0,
+          "ref_norm": 1.4208897395632354
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0066499001288724355,
+              "max_abs": 0.001953125,
+              "cos": 0.9999778901024088,
+              "nonfinite": 0,
+              "ref_norm": 6.444273198726979
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0033058677431901263,
+              "max_abs": 0.00048828125,
+              "cos": 0.9999953738628382,
+              "nonfinite": 0,
+              "ref_norm": 0.7868213499075803
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.00995223817162211,
+              "max_abs": 0.001220703125,
+              "cos": 0.9999505704925543,
+              "nonfinite": 0,
+              "ref_norm": 1.4124482145681723
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.02448959647862756,
+              "max_abs": 0.005906202429592611,
+              "cos": 0.9997033103954952,
+              "nonfinite": 0,
+              "ref_norm": 6.4627387139674415
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.00693878282458918,
+              "max_abs": 0.0006973404337542316,
+              "cos": 0.9999922454798102,
+              "nonfinite": 0,
+              "ref_norm": 0.7903201161617718
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.02037917626873167,
+              "max_abs": 0.0025343192260638414,
+              "cos": 0.9998067068810509,
+              "nonfinite": 0,
+              "ref_norm": 1.4208897395632354
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.007735119225127287,
+              "max_abs": 0.001953125,
+              "cos": 0.9999700931063213,
+              "nonfinite": 0,
+              "ref_norm": 6.444273198726979
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.00587145492844003,
+              "max_abs": 0.0009765625,
+              "cos": 0.9999838784088889,
+              "nonfinite": 0,
+              "ref_norm": 0.7868213499075803
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.010622386373762418,
+              "max_abs": 0.001953125,
+              "cos": 0.9999437304964784,
+              "nonfinite": 0,
+              "ref_norm": 1.4124482145681723
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.024688857782804097,
+              "max_abs": 0.005663748281701303,
+              "cos": 0.9996981788603798,
+              "nonfinite": 0,
+              "ref_norm": 6.4627387139674415
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.00837385332397057,
+              "max_abs": 0.0010728880597080243,
+              "cos": 0.9999824182812385,
+              "nonfinite": 0,
+              "ref_norm": 0.7903201161617718
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.020615543740267483,
+              "max_abs": 0.002638738908938537,
+              "cos": 0.9998012845265218,
+              "nonfinite": 0,
+              "ref_norm": 1.4208897395632354
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.043792441655488075,
+              "max_abs": 0.013671875,
+              "cos": 0.9990891414758513,
+              "nonfinite": 0,
+              "ref_norm": 6.444273198726979
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.015196545946338989,
+              "max_abs": 0.0009765625,
+              "cos": 0.999982177622743,
+              "nonfinite": 0,
+              "ref_norm": 0.7868213499075803
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.03298220776960741,
+              "max_abs": 0.00390625,
+              "cos": 0.9995064383845993,
+              "nonfinite": 0,
+              "ref_norm": 1.4124482145681723
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.0343144488772633,
+              "max_abs": 0.012218934709761708,
+              "cos": 0.99943298892944,
+              "nonfinite": 0,
+              "ref_norm": 6.4627387139674415
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.010627163117349419,
+              "max_abs": 0.0008834332081371077,
+              "cos": 0.9999884625134892,
+              "nonfinite": 0,
+              "ref_norm": 0.7903201161617718
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.02359656971132893,
+              "max_abs": 0.002698407907099097,
+              "cos": 0.9997288871170281,
+              "nonfinite": 0,
+              "ref_norm": 1.4208897395632354
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.05419537887870324,
+              "max_abs": 0.0224609375,
+              "cos": 0.9985730393442125,
+              "nonfinite": 0,
+              "ref_norm": 6.444273198726979
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.08745070395081177,
+              "max_abs": 0.01025390625,
+              "cos": 0.9995303281754305,
+              "nonfinite": 0,
+              "ref_norm": 0.7868213499075803
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.04237544681425489,
+              "max_abs": 0.005126953125,
+              "cos": 0.9991378488158114,
+              "nonfinite": 0,
+              "ref_norm": 1.4124482145681723
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.047165177651853955,
+              "max_abs": 0.020648107382641667,
+              "cos": 0.9989052533837912,
+              "nonfinite": 0,
+              "ref_norm": 6.4627387139674415
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.08290713088499847,
+              "max_abs": 0.009690242344330663,
+              "cos": 0.9995362271426634,
+              "nonfinite": 0,
+              "ref_norm": 0.7903201161617718
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.03605206391538279,
+              "max_abs": 0.0044539215509484115,
+              "cos": 0.9993525397248274,
+              "nonfinite": 0,
+              "ref_norm": 1.4208897395632354
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 0.9999999999999997,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0069491798165460215,
+            "max_abs": 8.0,
+            "cos": 0.9999998828323966,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.006940566099320972,
+            "max_abs": 8.0,
+            "cos": 0.9999999592157136,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.01063395410923612,
+            "max_abs": 0.015625,
+            "cos": 0.9999440179309688,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1160.0,
+          "pos0_margin_8_9": 0.0038847923278808594,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0069013384855154385,
+            "max_abs": 8.0,
+            "cos": 0.9999998828323966,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892767194684982,
+            "max_abs": 8.0,
+            "cos": 0.9999999592157136,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.01062330629410472,
+            "max_abs": 0.015625,
+            "cos": 0.9999440179309688,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.003943920135498047,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006902446200150663,
+            "max_abs": 8.0,
+            "cos": 0.9999998716336097,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892717746958616,
+            "max_abs": 8.0,
+            "cos": 0.9999999595497577,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010508984813770493,
+            "max_abs": 0.015625,
+            "cos": 0.9999470717789238,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.000305561023069794,
+            "max_abs": 0.03125,
+            "cos": 0.9999999533163837,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 6.3644386806068e-05,
+            "max_abs": 0.015625,
+            "cos": 0.9999999979746962,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.01009443060573251,
+            "max_abs": 0.0078125,
+            "cos": 0.9999497041259107,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.003934383392333984,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.00690226350459403,
+            "max_abs": 8.0,
+            "cos": 0.9999998739061763,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006893039654071171,
+            "max_abs": 8.0,
+            "cos": 0.9999999568798362,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.010862641373516065,
+            "max_abs": 0.015625,
+            "cos": 0.9999418066149828,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.00032695700207749796,
+            "max_abs": 0.03125,
+            "cos": 0.9999999465496447,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.00010420567179428087,
+            "max_abs": 0.03125,
+            "cos": 0.9999999945705915,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.011003657877117828,
+            "max_abs": 0.0068359375,
+            "cos": 0.9999394935665404,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.0038518905639648438,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.03447895636856074,
+            "max_abs": 40.0,
+            "cos": 0.9999995899908551,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.034482294995570074,
+            "max_abs": 40.0,
+            "cos": 0.9999999414181225,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.012681306631048841,
+            "max_abs": 0.015625,
+            "cos": 0.9999316095919768,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.04165177005982764,
+            "max_abs": 48.0,
+            "cos": 0.9999994400099413,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.04165707999113754,
+            "max_abs": 48.0,
+            "cos": 0.9999998886053235,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.015357584764587543,
+            "max_abs": 0.015625,
+            "cos": 0.9998895298766272,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1200.0,
+          "pos0_margin_8_9": 0.003795146942138672,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 2,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 2,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 7,
+              "overlap": 7,
+              "ref_margin_8_9": 0.02528071403503418,
+              "cand_margin_8_9": 0.02860426902770996
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.015465021133422852,
+              "cand_margin_8_9": 0.0031800270080566406
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 7,
+              "overlap": 7,
+              "ref_margin_8_9": 0.000675201416015625,
+              "cand_margin_8_9": 0.02860426902770996
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.028446197509765625,
+              "cand_margin_8_9": 0.0031800270080566406
+            }
+          ]
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.08273126247873268,
+            "max_abs": 96.0,
+            "cos": 0.9999976351466646,
+            "nonfinite": 0,
+            "ref_norm": 1161.0282142854114
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.08274557737618435,
+            "max_abs": 96.0,
+            "cos": 0.9999990203248152,
+            "nonfinite": 0,
+            "ref_norm": 1160.8010048494834
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.030238349697225515,
+            "max_abs": 0.03125,
+            "cos": 0.9995593916425991,
+            "nonfinite": 0,
+            "ref_norm": 5.816579325232834
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.09023938279640926,
+            "max_abs": 104.0,
+            "cos": 0.9999972193696341,
+            "nonfinite": 0,
+            "ref_norm": 1153.0351652347563
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.09025552731109772,
+            "max_abs": 104.0,
+            "cos": 0.9999988079079134,
+            "nonfinite": 0,
+            "ref_norm": 1152.8066977946755
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.03162565497676447,
+            "max_abs": 0.03125,
+            "cos": 0.9995109719110842,
+            "nonfinite": 0,
+            "ref_norm": 5.810755164180794
+          },
+          "pos0_in_absmax": 39.5,
+          "pos0_h_out_absmax": 1256.0,
+          "pos0_margin_8_9": 0.0028142929077148438,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 1,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.004944801330566406,
+              "cand_margin_8_9": 0.02600574493408203
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.005683422088623047,
+              "cand_margin_8_9": 0.02600574493408203
+            }
+          ]
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.08277290478648659,
+            "max_abs": 104.0,
+            "cos": 0.9999971676401884,
+            "nonfinite": 0,
+            "ref_norm": 1257.0456051555
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.08278496703882984,
+            "max_abs": 104.0,
+            "cos": 0.9999988037917019,
+            "nonfinite": 0,
+            "ref_norm": 1256.8372726013765
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.03158689056955634,
+            "max_abs": 0.03125,
+            "cos": 0.9995112928844293,
+            "nonfinite": 0,
+            "ref_norm": 5.780433508378211
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.03998700220370643,
+            "max_abs": 48.0,
+            "cos": 0.9999994116279592,
+            "nonfinite": 0,
+            "ref_norm": 1201.0449705616159
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.0399912917191841,
+            "max_abs": 48.0,
+            "cos": 0.9999998877216701,
+            "nonfinite": 0,
+            "ref_norm": 1200.8260473977539
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.014312715010079734,
+            "max_abs": 0.015625,
+            "cos": 0.9999017423079688,
+            "nonfinite": 0,
+            "ref_norm": 5.787662844456521
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          }
+        }
+      }
+    },
+    {
+      "layer": 5,
+      "fixed_routing_same_input": {
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_all": {
+          "rel_l2": 0.026409538908727638,
+          "max_abs": 0.005629742723520542,
+          "cos": 0.9996512520724078,
+          "nonfinite": 0,
+          "ref_norm": 6.687074725582007
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos0": {
+          "rel_l2": 0.035968784055321404,
+          "max_abs": 0.0010247153499970425,
+          "cos": 0.9995538703578678,
+          "nonfinite": 0,
+          "ref_norm": 0.1770610325119457
+        },
+        "Ref_FP32_BlockFP8_vs_Ref_Unquant_pos2": {
+          "rel_l2": 0.019626652001421222,
+          "max_abs": 0.0031579162627091636,
+          "cos": 0.9998074052293634,
+          "nonfinite": 0,
+          "ref_norm": 2.0127546834879233
+        },
+        "backends": {
+          "C_HyperGEMM_det": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0035874332766026185,
+              "max_abs": 0.001953125,
+              "cos": 0.9999935652189382,
+              "nonfinite": 0,
+              "ref_norm": 6.6867433352575905
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0037568442981146645,
+              "max_abs": 0.000244140625,
+              "cos": 0.9999930019499315,
+              "nonfinite": 0,
+              "ref_norm": 0.18053074795010693
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.0,
+              "max_abs": 0.0,
+              "cos": 1.0,
+              "nonfinite": 0,
+              "ref_norm": 2.012830496931552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.02639708745998149,
+              "max_abs": 0.007582867723520542,
+              "cos": 0.9996515826859121,
+              "nonfinite": 0,
+              "ref_norm": 6.687074725582007
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.035857493973381664,
+              "max_abs": 0.0010247153499970425,
+              "cos": 0.9995645838315192,
+              "nonfinite": 0,
+              "ref_norm": 0.1770610325119457
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.019626652001421222,
+              "max_abs": 0.0031579162627091636,
+              "cos": 0.9998074052293634,
+              "nonfinite": 0,
+              "ref_norm": 2.0127546834879233
+            }
+          },
+          "C_HyperGEMM_bf16": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.0054249976983940474,
+              "max_abs": 0.001953125,
+              "cos": 0.9999852854350981,
+              "nonfinite": 0,
+              "ref_norm": 6.6867433352575905
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.0055656335598138415,
+              "max_abs": 0.000244140625,
+              "cos": 0.9999846469569773,
+              "nonfinite": 0,
+              "ref_norm": 0.18053074795010693
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.003807610419403123,
+              "max_abs": 0.0009765625,
+              "cos": 0.9999927535714884,
+              "nonfinite": 0,
+              "ref_norm": 2.012830496931552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.026605481359614186,
+              "max_abs": 0.007582867723520542,
+              "cos": 0.99964606623776,
+              "nonfinite": 0,
+              "ref_norm": 6.687074725582007
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.036028391257655557,
+              "max_abs": 0.0009636801937470425,
+              "cos": 0.9995620063506592,
+              "nonfinite": 0,
+              "ref_norm": 0.1770610325119457
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.019844933786343562,
+              "max_abs": 0.003396858692343796,
+              "cos": 0.9998031145215616,
+              "nonfinite": 0,
+              "ref_norm": 2.0127546834879233
+            }
+          },
+          "B_Triton_default": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.040987096654649474,
+              "max_abs": 0.01153564453125,
+              "cos": 0.9991599299528691,
+              "nonfinite": 0,
+              "ref_norm": 6.6867433352575905
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.09491145107885585,
+              "max_abs": 0.00323486328125,
+              "cos": 0.9969188761297121,
+              "nonfinite": 0,
+              "ref_norm": 0.18053074795010693
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.030768899734791664,
+              "max_abs": 0.0050048828125,
+              "cos": 0.9995265303631936,
+              "nonfinite": 0,
+              "ref_norm": 2.012830496931552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.030771471005892254,
+              "max_abs": 0.0073648886384755155,
+              "cos": 0.9995264901159187,
+              "nonfinite": 0,
+              "ref_norm": 6.687074725582007
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.06437307713664223,
+              "max_abs": 0.0022101479312529575,
+              "cos": 0.9985978217186197,
+              "nonfinite": 0,
+              "ref_norm": 0.1770610325119457
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.024697658458006585,
+              "max_abs": 0.004246551171418658,
+              "cos": 0.9996949930617867,
+              "nonfinite": 0,
+              "ref_norm": 2.0127546834879233
+            }
+          },
+          "A_Auto_DeepGEMM": {
+            "vs_Ref_FP32_BlockFP8_all": {
+              "rel_l2": 0.049956532221591604,
+              "max_abs": 0.017578125,
+              "cos": 0.9987555875150879,
+              "nonfinite": 0,
+              "ref_norm": 6.6867433352575905
+            },
+            "vs_Ref_FP32_BlockFP8_pos0": {
+              "rel_l2": 0.1040075222180609,
+              "max_abs": 0.00439453125,
+              "cos": 0.9959068556038857,
+              "nonfinite": 0,
+              "ref_norm": 0.18053074795010693
+            },
+            "vs_Ref_FP32_BlockFP8_pos2": {
+              "rel_l2": 0.03941843878903762,
+              "max_abs": 0.0078125,
+              "cos": 0.9992248169283848,
+              "nonfinite": 0,
+              "ref_norm": 2.012830496931552
+            },
+            "vs_Ref_Unquant_all": {
+              "rel_l2": 0.04277618864880358,
+              "max_abs": 0.011948382276479458,
+              "cos": 0.9990900588720761,
+              "nonfinite": 0,
+              "ref_norm": 6.687074725582007
+            },
+            "vs_Ref_Unquant_pos0": {
+              "rel_l2": 0.077244009976296,
+              "max_abs": 0.0033698159000029575,
+              "cos": 0.9976144616212054,
+              "nonfinite": 0,
+              "ref_norm": 0.1770610325119457
+            },
+            "vs_Ref_Unquant_pos2": {
+              "rel_l2": 0.033152416433545606,
+              "max_abs": 0.007310745956057518,
+              "cos": 0.9994527340435018,
+              "nonfinite": 0,
+              "ref_norm": 2.0127546834879233
+            }
+          }
+        }
+      },
+      "natural_routing_streaming": {
+        "Ref_Unquant": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0069592185063069726,
+            "max_abs": 8.0,
+            "cos": 0.9999998082969936,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.006940698179321796,
+            "max_abs": 8.0,
+            "cos": 0.9999999597107799,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0297134928932023,
+            "max_abs": 0.0234375,
+            "cos": 0.9995610932593896,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1160.0,
+          "pos0_margin_8_9": 0.000331878662109375,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 0,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 2,
+          "flips_vs_Ref_Unquant": [],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.014325380325317383,
+              "cand_margin_8_9": 0.007516145706176758
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.017087221145629883,
+              "cand_margin_8_9": 0.00018286705017089844
+            }
+          ]
+        },
+        "Ref_FP32_BlockFP8": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006911313253783477,
+            "max_abs": 8.0,
+            "cos": 0.9999998082969936,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006892896968084283,
+            "max_abs": 8.0,
+            "cos": 0.9999999597107799,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.029794974189804816,
+            "max_abs": 0.0234375,
+            "cos": 0.9995610932593896,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0000000000000002,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.0,
+            "max_abs": 0.0,
+            "cos": 1.0,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 0.00010442733764648438,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 2,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 0,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.007516145706176758,
+              "cand_margin_8_9": 0.014325380325317383
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00018286705017089844,
+              "cand_margin_8_9": 0.017087221145629883
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": []
+        },
+        "C_HyperGEMM_det": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006912944590765456,
+            "max_abs": 8.0,
+            "cos": 0.9999997909259963,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006893124332802889,
+            "max_abs": 8.0,
+            "cos": 0.9999999582969404,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.02876571391210863,
+            "max_abs": 0.0234375,
+            "cos": 0.9995890107485133,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0003838666404283849,
+            "max_abs": 0.0625,
+            "cos": 0.9999999263236478,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 9.482831653991585e-05,
+            "max_abs": 0.015625,
+            "cos": 0.9999999955037955,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.011259019238463504,
+            "max_abs": 0.015625,
+            "cos": 0.9999368670064299,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 6.341934204101562e-05,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 3,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 1,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 0,
+              "overlap": 7,
+              "ref_margin_8_9": 0.000331878662109375,
+              "cand_margin_8_9": 6.341934204101562e-05
+            },
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.007516145706176758,
+              "cand_margin_8_9": 0.00019884109497070312
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00018286705017089844,
+              "cand_margin_8_9": 0.010501623153686523
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 0,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00010442733764648438,
+              "cand_margin_8_9": 6.341934204101562e-05
+            }
+          ]
+        },
+        "C_HyperGEMM_bf16": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.006935103719601197,
+            "max_abs": 8.0,
+            "cos": 0.9999996386498623,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.006893455082676709,
+            "max_abs": 8.0,
+            "cos": 0.9999999556317238,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.029497723269742582,
+            "max_abs": 0.01953125,
+            "cos": 0.9995693333671404,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.0006798957376991733,
+            "max_abs": 0.05377197265625,
+            "cos": 0.9999997688711731,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.0001260269843497688,
+            "max_abs": 0.03125,
+            "cos": 0.9999999920586002,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.011586241296675882,
+            "max_abs": 0.0078125,
+            "cos": 0.9999328833758985,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1152.0,
+          "pos0_margin_8_9": 3.6716461181640625e-05,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 4,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 2,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 0,
+              "overlap": 7,
+              "ref_margin_8_9": 0.000331878662109375,
+              "cand_margin_8_9": 3.6716461181640625e-05
+            },
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.007516145706176758,
+              "cand_margin_8_9": 0.00289154052734375
+            },
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.008278846740722656,
+              "cand_margin_8_9": 0.0009312629699707031
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00018286705017089844,
+              "cand_margin_8_9": 0.005402803421020508
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 0,
+              "overlap": 7,
+              "ref_margin_8_9": 0.00010442733764648438,
+              "cand_margin_8_9": 3.6716461181640625e-05
+            },
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.0076410770416259766,
+              "cand_margin_8_9": 0.0009312629699707031
+            }
+          ]
+        },
+        "B_Triton_default": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.034482853743443474,
+            "max_abs": 40.0,
+            "cos": 0.9999993362869881,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.03448278703236078,
+            "max_abs": 40.0,
+            "cos": 0.9999999411944055,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.02964821103582048,
+            "max_abs": 0.018798828125,
+            "cos": 0.9995631251212841,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.041655171210094225,
+            "max_abs": 48.0,
+            "cos": 0.9999991231866873,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.041657692602683004,
+            "max_abs": 48.0,
+            "cos": 0.9999998920914277,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.014917589339549266,
+            "max_abs": 0.0234375,
+            "cos": 0.9998889928054646,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1200.0,
+          "pos0_margin_8_9": 0.0016531944274902344,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 3,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 3,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.007516145706176758,
+              "cand_margin_8_9": 0.007217884063720703
+            },
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.008278846740722656,
+              "cand_margin_8_9": 0.007839679718017578
+            },
+            {
+              "pos": 10,
+              "overlap": 7,
+              "ref_margin_8_9": 0.016900062561035156,
+              "cand_margin_8_9": 0.006072044372558594
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.0076410770416259766,
+              "cand_margin_8_9": 0.007839679718017578
+            },
+            {
+              "pos": 10,
+              "overlap": 7,
+              "ref_margin_8_9": 0.028728485107421875,
+              "cand_margin_8_9": 0.006072044372558594
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.017087221145629883,
+              "cand_margin_8_9": 0.043093204498291016
+            }
+          ]
+        },
+        "A_Auto_DeepGEMM": {
+          "h_out_vs_Ref_Unquant_all": {
+            "rel_l2": 0.08272970661103278,
+            "max_abs": 96.0,
+            "cos": 0.9999971053051909,
+            "nonfinite": 0,
+            "ref_norm": 1161.0844333972059
+          },
+          "h_out_vs_Ref_Unquant_pos0": {
+            "rel_l2": 0.08274682219644314,
+            "max_abs": 96.0,
+            "cos": 0.9999990438859864,
+            "nonfinite": 0,
+            "ref_norm": 1160.7840388867432
+          },
+          "h_out_vs_Ref_Unquant_pos2": {
+            "rel_l2": 0.0371969249831849,
+            "max_abs": 0.03125,
+            "cos": 0.9993081096356062,
+            "nonfinite": 0,
+            "ref_norm": 7.140633722129711
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_all": {
+            "rel_l2": 0.09023772134634807,
+            "max_abs": 104.0,
+            "cos": 0.9999965815564851,
+            "nonfinite": 0,
+            "ref_norm": 1153.0918631204452
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos0": {
+            "rel_l2": 0.09025690575291324,
+            "max_abs": 104.0,
+            "cos": 0.9999988415493909,
+            "nonfinite": 0,
+            "ref_norm": 1152.7896150391152
+          },
+          "h_out_vs_Ref_FP32_BlockFP8_pos2": {
+            "rel_l2": 0.02840456648083787,
+            "max_abs": 0.03125,
+            "cos": 0.9996029275684589,
+            "nonfinite": 0,
+            "ref_norm": 7.160214997758732
+          },
+          "pos0_in_absmax": 44.5,
+          "pos0_h_out_absmax": 1256.0,
+          "pos0_margin_8_9": 0.004321575164794922,
+          "pos0_top8_vs_Ref_Unquant": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "pos0_top8_vs_Ref_FP32_BlockFP8": {
+            "exact_set_match": true,
+            "exact_order_match": true,
+            "overlap_count": 8,
+            "only_a": [],
+            "only_b": []
+          },
+          "num_tokens_top8_flip_vs_Ref_Unquant": 2,
+          "num_tokens_top8_flip_vs_Ref_FP32_BlockFP8": 2,
+          "flips_vs_Ref_Unquant": [
+            {
+              "pos": 2,
+              "overlap": 7,
+              "ref_margin_8_9": 0.007516145706176758,
+              "cand_margin_8_9": 0.0037374496459960938
+            },
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.008278846740722656,
+              "cand_margin_8_9": 0.01041865348815918
+            }
+          ],
+          "flips_vs_Ref_FP32_BlockFP8": [
+            {
+              "pos": 4,
+              "overlap": 7,
+              "ref_margin_8_9": 0.0076410770416259766,
+              "cand_margin_8_9": 0.01041865348815918
+            },
+            {
+              "pos": 12,
+              "overlap": 7,
+              "ref_margin_8_9": 0.017087221145629883,
+              "cand_margin_8_9": 0.04037952423095703
+            }
+          ]
+        },
+        "_direct_C_vs_A": {
+          "h_out_all": {
+            "rel_l2": 0.08277219969180924,
+            "max_abs": 104.0,
+            "cos": 0.9999964898857512,
+            "nonfinite": 0,
+            "ref_norm": 1257.0966123047212
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.0827861235968455,
+            "max_abs": 104.0,
+            "cos": 0.9999988370117495,
+            "nonfinite": 0,
+            "ref_norm": 1256.8207060872985
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.027924706120352655,
+            "max_abs": 0.03125,
+            "cos": 0.999616522122444,
+            "nonfinite": 0,
+            "ref_norm": 7.131722508082095
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          }
+        },
+        "_direct_C_vs_B": {
+          "h_out_all": {
+            "rel_l2": 0.03999072176643609,
+            "max_abs": 48.0,
+            "cos": 0.9999990684989924,
+            "nonfinite": 0,
+            "ref_norm": 1201.0988131209008
+          },
+          "h_out_pos0": {
+            "rel_l2": 0.039991909216674726,
+            "max_abs": 48.0,
+            "cos": 0.9999998898713162,
+            "nonfinite": 0,
+            "ref_norm": 1200.8090598251038
+          },
+          "h_out_pos2": {
+            "rel_l2": 0.014774603295768842,
+            "max_abs": 0.0234375,
+            "cos": 0.999890865282953,
+            "nonfinite": 0,
+            "ref_norm": 7.154195632474988
+          },
+          "pos0_top8_overlap": {
+            "exact_set_match": false,
+            "exact_order_match": false,
+            "overlap_count": 7,
+            "only_a": [
+              23
+            ],
+            "only_b": [
+              18
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
